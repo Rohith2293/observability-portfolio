@@ -1,0 +1,88 @@
+# Local demo stack: Elasticsearch, Kibana, Logstash, APM Server, OpenTelemetry Collector
+# and a small instrumented service that produces logs, traces and errors.
+# Security is turned off ONLY to keep the demo one command. Production settings
+# (TLS, RBAC, API keys) are described in docs/production-notes.md.
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${ELASTIC_VERSION}
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.license.self_generated.type=trial   # Watcher needs a trial/platinum licence
+      - path.repo=/usr/share/elasticsearch/snapshots
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports: ["9200:9200"]
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+      - snapshots:/usr/share/elasticsearch/snapshots
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -vq '\"status\":\"red\"'"]
+      interval: 10s
+      retries: 30
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:${ELASTIC_VERSION}
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports: ["5601:5601"]
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+
+  bootstrap:
+    # Loads the ILM policy, index template, snapshot policy and watch, then exits.
+    image: curlimages/curl:8.10.1
+    volumes:
+      - ./elasticsearch:/es:ro
+      - ./alerting:/alerting:ro
+      - ./scripts/bootstrap.sh:/bootstrap.sh:ro
+    entrypoint: ["sh", "/bootstrap.sh"]
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:${ELASTIC_VERSION}
+    environment:
+      - LS_JAVA_OPTS=-Xms512m -Xmx512m
+    volumes:
+      - ./logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+      - ./logstash/config/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
+      - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - applogs:/var/log/app:ro
+    depends_on:
+      bootstrap: { condition: service_completed_successfully }
+
+  apm-server:
+    image: docker.elastic.co/apm/apm-server:${ELASTIC_VERSION}
+    command: >
+      apm-server -e
+        -E apm-server.host=0.0.0.0:8200
+        -E output.elasticsearch.hosts=["http://elasticsearch:9200"]
+    ports: ["8200:8200"]
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    command: ["--config=/etc/otel/otel-collector.yaml"]
+    volumes:
+      - ./otel/otel-collector.yaml:/etc/otel/otel-collector.yaml:ro
+    depends_on: [apm-server]
+
+  checkout-service:
+    build: ./demo-app
+    environment:
+      - OTEL_SERVICE_NAME=checkout-service
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment=demo,service.version=1.4.2
+      - OTEL_LOGS_EXPORTER=none        # logs go through the file -> Logstash path
+      - ERROR_RATE=0.05
+    ports: ["8080:8080"]
+    volumes:
+      - applogs:/var/log/app
+    depends_on: [otel-collector]
+
+volumes:
+  esdata:
+  snapshots:
+  applogs:

@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "service": "checkout-service",
+    "threshold": 25,
+    "runbook": "https://example.internal/runbooks/checkout-5xx"
+  },
+  "trigger": { "schedule": { "interval": "1m" } },
+  "input": {
+    "search": {
+      "request": {
+        "indices": ["logs-app-*"],
+        "body": {
+          "size": 0,
+          "query": {
+            "bool": {
+              "filter": [
+                { "range": { "@timestamp": { "gte": "now-5m" } } },
+                { "term":  { "service.name": "checkout-service" } },
+                { "range": { "http.response.status_code": { "gte": 500 } } }
+              ]
+            }
+          },
+          "aggs": {
+            "by_status": { "terms": { "field": "http.response.status_code", "size": 5 } }
+          }
+        }
+      }
+    }
+  },
+  "condition": {
+    "compare": { "ctx.payload.hits.total": { "gte": "{{ctx.metadata.threshold}}" } }
+  },
+  "throttle_period": "15m",
+  "actions": {
+    "page_oncall": {
+      "webhook": {
+        "scheme": "https",
+        "host": "events.pagerduty.com",
+        "port": 443,
+        "method": "post",
+        "path": "/v2/enqueue",
+        "headers": { "Content-Type": "application/json" },
+        "body": "{\"routing_key\":\"<PAGERDUTY_ROUTING_KEY>\",\"event_action\":\"trigger\",\"dedup_key\":\"checkout-5xx-spike\",\"payload\":{\"summary\":\"checkout-service: {{ctx.payload.hits.total}} HTTP 5xx in 5m (threshold {{ctx.metadata.threshold}})\",\"source\":\"elasticsearch-watcher\",\"severity\":\"critical\",\"component\":\"checkout-service\",\"custom_details\":{\"runbook\":\"{{ctx.metadata.runbook}}\",\"watch_id\":\"{{ctx.watch_id}}\"}}}"
+      }
+    }
+  }
+}

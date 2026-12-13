@@ -1,0 +1,9 @@
+{
+  "type": "s3",
+  "settings": {
+    "bucket": "example-observability-snapshots",
+    "base_path": "es/prod-logs",
+    "server_side_encryption": true,
+    "max_restore_bytes_per_sec": "200mb"
+  }
+}

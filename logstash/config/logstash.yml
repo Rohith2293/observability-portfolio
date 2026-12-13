@@ -1,0 +1,7 @@
+http.host: "0.0.0.0"
+# Events Elasticsearch rejects (mapping conflicts, bad types) land here instead of being dropped.
+dead_letter_queue.enable: true
+dead_letter_queue.max_bytes: 512mb
+# Persistent queue absorbs bursts when Elasticsearch slows down.
+queue.type: persisted
+queue.max_bytes: 1gb

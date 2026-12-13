@@ -1,0 +1,9 @@
+# Pipeline-to-pipeline layout: one intake, two processing paths.
+# Keeps parsing for structured (JSON) and legacy (plain text) sources separate,
+# so a grok change for legacy apps never touches the JSON path.
+- pipeline.id: intake
+  path.config: "/usr/share/logstash/pipeline/00-intake.conf"
+- pipeline.id: json-app
+  path.config: "/usr/share/logstash/pipeline/10-json-app.conf"
+- pipeline.id: legacy-app
+  path.config: "/usr/share/logstash/pipeline/20-legacy-app.conf"

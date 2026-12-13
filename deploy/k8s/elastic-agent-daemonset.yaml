@@ -1,0 +1,45 @@
+# Fleet-managed Elastic Agent on every node (EKS or OpenShift).
+# Enrollment token and Fleet URL come from a Secret created by Terraform/CI, not from this file.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: elastic-agent
+  namespace: observability
+  labels: { app: elastic-agent }
+spec:
+  selector:
+    matchLabels: { app: elastic-agent }
+  template:
+    metadata:
+      labels: { app: elastic-agent }
+    spec:
+      serviceAccountName: elastic-agent
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          effect: NoSchedule
+      containers:
+        - name: elastic-agent
+          image: docker.elastic.co/elastic-agent/elastic-agent:8.17.0
+          env:
+            - { name: FLEET_ENROLL, value: "1" }
+            - name: FLEET_URL
+              valueFrom: { secretKeyRef: { name: fleet-enrollment, key: url } }
+            - name: FLEET_ENROLLMENT_TOKEN
+              valueFrom: { secretKeyRef: { name: fleet-enrollment, key: token } }
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+          securityContext:
+            runAsUser: 0          # needs to read container logs on the host
+          resources:
+            requests: { cpu: 100m, memory: 400Mi }
+            limits:   { memory: 800Mi }
+          volumeMounts:
+            - { name: varlog,       mountPath: /var/log, readOnly: true }
+            - { name: varlibdocker, mountPath: /var/lib/docker/containers, readOnly: true }
+            - { name: agent-data,   mountPath: /usr/share/elastic-agent/state }
+      volumes:
+        - { name: varlog,       hostPath: { path: /var/log } }
+        - { name: varlibdocker, hostPath: { path: /var/lib/docker/containers } }
+        - { name: agent-data,   hostPath: { path: /var/lib/elastic-agent/state, type: DirectoryOrCreate } }

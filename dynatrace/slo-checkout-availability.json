@@ -1,0 +1,12 @@
+{
+  "name": "checkout-service availability",
+  "customDescription": "Share of server-side requests without a server error, 30-day rolling window.",
+  "metricName": "slo_checkout_availability",
+  "metricExpression": "(100)*(builtin:service.errors.server.successCount:splitBy())/(builtin:service.requestCount.server:splitBy())",
+  "evaluationType": "AGGREGATE",
+  "filter": "type(\"SERVICE\"),entityName.equals(\"checkout-service\")",
+  "target": 99.5,
+  "warning": 99.8,
+  "timeframe": "-30d",
+  "enabled": true
+}

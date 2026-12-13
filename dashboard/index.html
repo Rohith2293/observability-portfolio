@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohith | Senior Observability Engineer (AWS ESS)</title>
+<meta name="description" content="Rohith, candidate for Senior Observability Engineer (AWS ESS): 10+ years running Elastic Stack in production, with Dynatrace and AWS.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<style>
+:root{
+  --paper:#EEF1F3; --panel:#F8FAFB; --ink:#161A1F; --ink-2:#47505A; --ink-3:#6A737D; --line:#CED4DA;
+  --signal:#0B7A75; --signal-soft:#D3ECEA;
+  --aws:#B9620F; --aws-soft:#F6E2CC; --gcp:#2F62C9; --gcp-soft:#DCE6FA;
+  --pass:#137A3A; --warn:#9A6500; --crit:#C23434;
+  --code:#13171C;
+  --display:"Bricolage Grotesque Variable","Bricolage Grotesque",Georgia,serif;
+  --body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono Variable","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --paper:#13171C; --panel:#1A1F26; --ink:#E7EAED; --ink-2:#B2BAC3; --ink-3:#8B949E; --line:#2D343D;
+  --signal:#3FC0B4; --signal-soft:#163A38;
+  --aws:#F0A04B; --aws-soft:#3A2A18; --gcp:#7DA2F2; --gcp-soft:#1E2A44;
+  --pass:#4CC879; --warn:#F2B84B; --crit:#F07171;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);font-feature-settings:"ss02"}
+a{color:var(--signal);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-variation-settings:"wdth" 90}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.muted{color:var(--ink-2)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:22px;height:64px;position:relative}
+.bar .who{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);text-decoration:none;white-space:nowrap}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14.5px var(--body);cursor:pointer}
+.menu-btn:hover{border-color:var(--ink)}
+.burger{position:relative;width:18px;height:12px;display:inline-block}
+.burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:5px}.burger i:nth-child(3){top:10px}
+.menu-btn[aria-expanded="true"] .burger i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .burger i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.menu{position:absolute;right:24px;top:58px;width:min(300px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px -18px rgba(10,20,30,.35);padding:8px;display:none}
+.menu.open{display:block}
+.menu a{display:block;padding:11px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15.5px}
+.menu a:hover,.menu a:focus-visible{background:var(--paper)}
+.menu .sep{height:1px;background:var(--line);margin:6px 8px}
+.theme{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:transparent;color:var(--ink-2);border-radius:10px;padding:11px 14px;font:500 15px var(--body);cursor:pointer;text-align:left}
+.theme:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:560px){.menu{right:16px}}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero-top{display:grid;gap:28px}
+.hero-side{display:grid;gap:24px}
+.brief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;border-top:1.5px solid var(--ink)}
+.brief > div{padding:14px 18px 0 0;min-width:0}
+.brief > div + div{padding-left:18px;border-left:1px solid var(--line)}
+.brief dt{font-size:13.5px;color:var(--ink-3);margin-bottom:4px}
+.brief dd{margin:0;font-size:17px;line-height:1.4;color:var(--ink);font-weight:500}
+.brief dd small{display:block;font-size:14px;font-weight:400;color:var(--ink-2);margin-top:2px}
+@media(max-width:880px){.brief{grid-template-columns:repeat(2,minmax(0,1fr))}.brief > div:nth-child(3){padding-left:0;border-left:0}.brief > div:nth-child(n+3){margin-top:14px;border-top:1px solid var(--line)}}
+.name{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--signal);margin-bottom:12px}
+.hero h1{text-wrap:balance;max-width:14ch;font-size:clamp(44px,8.4vw,108px);line-height:.94;letter-spacing:-.035em;font-variation-settings:"wdth" 78;font-weight:800}
+.hero-side p{font-size:19px;line-height:1.55;color:var(--ink-2);max-width:56ch}
+.hero-side p b{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:600 15px var(--body);text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+/* trace waterfall */
+.trace{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.trace-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.trace-head .tid{font-family:var(--mono);font-size:13px;color:var(--ink)}
+.trace-head .legend{display:flex;gap:16px;align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.axis,.span{display:grid;grid-template-columns:230px minmax(0,1fr) 78px;align-items:center}
+@media(max-width:700px){.axis,.span{grid-template-columns:116px minmax(0,1fr) 54px}}
+.axis{padding:10px 22px 6px;font-size:12px;color:var(--ink-3)}
+.axis .ticks{position:relative;height:16px}
+@media(max-width:700px){.axis .ticks span.alt{display:none}}
+.axis .ticks span{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.span{padding:0 22px;min-height:42px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);position:relative}
+.span.role{cursor:pointer}
+.span.role:hover,.span.role[aria-expanded="true"]{background:color-mix(in srgb,var(--signal-soft) 55%,transparent)}
+.span .lbl{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
+.span .lbl small{display:block;font-size:12px;color:var(--ink-3);line-height:1.2}
+.span.child .lbl{padding-left:18px;position:relative;color:var(--ink-2)}
+.span.child .lbl::before{content:"";position:absolute;left:4px;top:-12px;width:9px;height:22px;border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);border-bottom-left-radius:4px}
+.span .track{position:relative;height:42px}
+.span .track .grid{position:absolute;inset:0;pointer-events:none}
+.span .track .grid i{position:absolute;top:0;bottom:0;border-left:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.seg{position:absolute;top:11px;height:20px;border-radius:5px;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.seg.root{background:var(--ink);top:14px;height:14px}
+.seg.gcp{background:var(--gcp)} .seg.aws{background:var(--aws)} .seg.sig{background:var(--signal);top:15px;height:12px}
+.seg.live::after{content:"";position:absolute;right:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:inherit;box-shadow:0 0 0 0 currentColor;animation:ping 2.2s ease-out 1.2s infinite}
+.seg.aws.live{color:var(--aws)} .seg.sig.live{color:var(--signal)} .seg.root.live{color:var(--ink)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.span .dur{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-2)}
+.span .chev{display:inline-block;transition:transform .2s;margin-right:6px;color:var(--ink-3)}
+.span.role[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.detail{display:none;padding:18px 22px 22px 252px;border-top:1px solid var(--line);background:var(--panel)}
+.detail.open{display:block}
+@media(max-width:700px){.detail{padding:16px 22px}}
+.detail h3{font-size:18px}
+.detail .when{font-size:13.5px;color:var(--ink-3);margin:2px 0 10px}
+.detail ul{margin:0;padding-left:18px;color:var(--ink-2);max-width:78ch} .detail li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.trace-foot{padding:12px 22px;font-size:13px;color:var(--ink-3);border-top:1px solid var(--line)}
+
+/* sections */
+section.s{padding:88px 0 0}
+.s-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:32px}
+@media(max-width:880px){.s-head{grid-template-columns:1fr;gap:12px}}
+.s-head p{color:var(--ink-2);font-size:17px;max-width:52ch}
+
+/* check result */
+.check{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.check-sum{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:22px 24px;border-bottom:1px solid var(--line)}
+.check-sum .big{font-family:var(--display);font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 80;color:var(--pass)}
+.check-sum .big small{font-size:22px;color:var(--ink-2);font-weight:600}
+.check-sum .txt{font-size:15px;color:var(--ink-2)} .check-sum .txt b{color:var(--ink)}
+.musts{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.must{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:color-mix(in srgb,var(--pass) 12%,transparent);font-weight:600;font-size:14.5px}
+.must em{font-style:normal;font-weight:400;color:var(--ink-2)}
+.ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pass);color:var(--panel);font-size:12px;font-weight:700;flex:none}
+.req{display:grid;grid-template-columns:28px minmax(0,1.05fr) minmax(0,2fr) 150px;gap:16px;padding:16px 24px;border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent);align-items:start}
+.req:first-of-type{border-top:0}
+.req .t{font-weight:600}
+.req .e{color:var(--ink-2);font-size:15px}
+.req .l{font-size:14.5px;text-align:right}
+@media(max-width:800px){.req{grid-template-columns:28px minmax(0,1fr)}.req .e,.req .l{grid-column:2}.req .l{text-align:left}}
+
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+@media(max-width:900px){.cases{grid-template-columns:1fr;gap:44px}}
+.case .co{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-3);margin-bottom:10px}
+.case h3{font-size:23px;margin-bottom:14px}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 18px}
+.pipe span{font-size:12.5px;padding:4px 9px;border-radius:6px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.pipe i{font-style:normal;color:var(--ink-3);font-size:12px}
+.case dl{margin:0} .case dt{font-weight:600;font-size:14.5px;margin-top:12px}
+.case dd{margin:2px 0 0;color:var(--ink-2);font-size:15px}
+.case .why{margin-top:18px;padding-left:14px;border-left:3px solid var(--signal);font-size:15px}
+.case .why b{display:block;color:var(--signal);font-size:14px}
+
+/* thinking */
+.tools{display:grid;gap:20px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.tool h3{margin-bottom:4px}
+.tool > p{color:var(--ink-2);font-size:15px;margin-bottom:18px;max-width:70ch}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;grid-template-columns:1fr 108px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);font-size:15px;color:var(--ink-2)}
+.field input{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px var(--body);font-variant-numeric:tabular-nums;text-align:right}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.out .o{background:var(--panel);padding:14px 16px}
+.out .v{font-family:var(--display);font-size:34px;font-weight:700;line-height:1.05;font-variation-settings:"wdth" 85;font-variant-numeric:tabular-nums}
+.out .k{font-size:13.5px;color:var(--ink-2)}
+.checks{margin-top:14px;font-size:14.5px;display:grid;gap:7px}
+.checks div{display:grid;grid-template-columns:24px 1fr;gap:6px;color:var(--ink-2);align-items:start}
+.checks .f{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--crit);color:#fff;font-size:12px;font-weight:700}
+.note{font-size:13.5px;color:var(--ink-3);margin-top:12px;max-width:80ch}
+.cost .row{display:grid;grid-template-columns:150px minmax(60px,1fr) 112px;gap:12px;align-items:center;margin:12px 0;font-size:15px}
+.cost .track{height:18px;background:var(--paper);border-radius:5px;position:relative;overflow:hidden}
+.cost .fill{position:absolute;inset:0 auto 0 0;border-radius:5px;transition:width .3s}
+.cost .val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cost .save{font-family:var(--display);font-size:30px;font-weight:700;font-variation-settings:"wdth" 85;margin-top:8px}
+@media(max-width:560px){.cost .row{grid-template-columns:96px minmax(40px,1fr) 92px;font-size:14px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.rules{margin:0;padding:0;list-style:none}
+.rules li{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink-2);font-size:15px}
+.rules li:first-child{border-top:0}
+.rules b{color:var(--ink)}
+code{font-family:var(--mono);font-size:.88em}
+
+/* incident: real sequence, so numbered */
+.runbook{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+@media(max-width:900px){.runbook{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.runbook{grid-template-columns:1fr}}
+.rb{padding:22px;border-left:1px solid var(--line);min-width:0}
+.rb:first-child{border-left:0}
+@media(max-width:900px){.rb{border-left:0;border-top:1px solid var(--line)}.rb:nth-child(-n+2){border-top:0}.rb:nth-child(2n){border-left:1px solid var(--line)}}
+@media(max-width:560px){.rb:nth-child(2){border-top:1px solid var(--line)}.rb:nth-child(2n){border-left:0}}
+.rb .n{font-family:var(--display);font-size:44px;font-weight:800;line-height:1;color:var(--signal);font-variation-settings:"wdth" 75}
+.rb h3{margin:6px 0 6px}
+.rb p{color:var(--ink-2);font-size:14.5px}
+.cmd{font:11.5px/1.6 var(--mono);background:var(--code);color:#d6deeb;border-radius:8px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* samples */
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;margin-bottom:20px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%}
+.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font:500 14px var(--body);color:var(--ink-2);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tabs button:focus-visible{outline:2px solid var(--signal)}
+.sample{display:none}.sample.active{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px}
+@media(max-width:900px){.sample.active{grid-template-columns:minmax(0,1fr)}}
+.sample .meta{margin:0}
+.sample .meta dt{font-weight:600;font-size:14.5px;margin-top:14px}.sample .meta dt:first-child{margin-top:0}
+.sample .meta dd{margin:2px 0 0;color:var(--ink-2);font-size:15px}
+.codebox{border-radius:14px;overflow:hidden;background:var(--code);border:1px solid #232a33}
+.codebox .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:#1B2128;color:#97a1ab;font:12px var(--mono)}
+.codebox .copy{all:unset;cursor:pointer;color:#e6edf3;border:1px solid #39424d;border-radius:999px;padding:3px 11px;font:500 12px var(--body)}
+.codebox pre{margin:0;max-height:540px;overflow:auto}
+.codebox pre code.hljs{padding:16px 18px;font:12.5px/1.6 var(--mono);background:transparent}
+.file-switch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.file-switch button{all:unset;cursor:pointer;font:12.5px var(--mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.file-switch button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.repo-note{margin-top:18px;font-size:15px;color:var(--ink-2)}
+
+/* demo */
+.demo-note{display:inline-block;font-size:13.5px;font-weight:600;color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.layers{display:grid;gap:14px}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+@media(max-width:820px){.layer{grid-template-columns:1fr;gap:12px}}
+.layer > h3{font-size:18px}
+.layer > h3 small{display:block;font-family:var(--body);font-weight:400;font-size:13.5px;color:var(--ink-3);letter-spacing:0;margin-top:2px}
+.kv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.kv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kv .k{font-size:13px;color:var(--ink-3)} .kv .v{font-family:var(--display);font-size:28px;font-weight:700;font-variation-settings:"wdth" 85;font-variant-numeric:tabular-nums}
+.kv .v.g{color:var(--pass)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.charts{grid-template-columns:1fr}}
+.ct{font-size:14.5px;font-weight:600;margin-bottom:6px} .ct span{font-weight:400;color:var(--ink-3)}
+.chart-box{position:relative;height:190px}
+svg.map text{fill:var(--ink);font:12px var(--body)}
+svg.map .node rect{fill:var(--paper);stroke:var(--line)}
+svg.map .node.hot rect{stroke:var(--aws);stroke-width:2}
+svg.map .edge{stroke:var(--ink-3);stroke-width:1.5;fill:none}
+svg.map .edge.hot{stroke:var(--aws);stroke-dasharray:5 4}
+svg.map .sub{fill:var(--ink-3);font-size:11px}
+.sev{display:grid;gap:10px;margin-top:4px}
+.sev .r{display:grid;grid-template-columns:100px 1fr 30px;gap:10px;align-items:center;font-size:14.5px}
+.sev .t{height:10px;border-radius:3px;background:var(--paper);position:relative;overflow:hidden}
+.sev .t b{position:absolute;inset:0 auto 0 0;border-radius:3px}
+
+/* fault lab */
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.lab-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.faults{display:flex;flex-wrap:wrap;gap:8px}
+.faults button{font:500 14.5px var(--body);padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.faults button:hover{border-color:var(--ink)}
+.faults button[aria-pressed="true"]{background:var(--crit);border-color:var(--crit);color:#fff}
+.faults button:disabled{opacity:.45;cursor:default}
+.faults button[aria-pressed="true"]:disabled{opacity:1}
+.clock{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-family:var(--display);font-size:26px;font-weight:700;font-variation-settings:"wdth" 85}
+.reset{font:500 13.5px var(--body);border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:999px;padding:6px 12px;cursor:pointer}
+.lab-status{margin:16px 0 18px;padding:12px 16px;border-radius:10px;background:var(--paper);font-size:15px;color:var(--ink-2);min-height:48px}
+.lab-status b{color:var(--ink)}
+.sigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.sigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sig{margin:0;min-width:0}
+.sig figcaption{font-size:14px;font-weight:600;margin-bottom:6px;line-height:1.3}
+.sig figcaption span{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3)}
+.sig canvas{width:100%;height:120px;display:block}
+.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:820px){.verdicts{grid-template-columns:1fr}}
+.verdict{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--paper);min-width:0}
+.verdict.mine{border-color:color-mix(in srgb,var(--signal) 55%,var(--line));box-shadow:inset 0 3px 0 var(--signal)}
+.verdict h3{font-size:18px}
+.rule-list{font-size:13.5px;color:var(--ink-3);margin:4px 0 12px}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.score b{display:block;font-family:var(--display);font-size:34px;font-weight:800;line-height:1;font-variation-settings:"wdth" 80;font-variant-numeric:tabular-nums}
+.score span{font-size:13px;color:var(--ink-2)}
+.events{list-style:none;margin:14px 0 0;padding:0;max-height:168px;overflow:auto;font-size:13.5px}
+.events li{display:grid;grid-template-columns:48px 58px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink-2);align-items:baseline}
+.events li .tm{font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.events li .kind{font-weight:600;font-size:12.5px}
+.events li.page .kind{color:var(--crit)} .events li.ticket .kind{color:var(--warn)}
+.events li .tag{font-size:12px;padding:1px 7px;border-radius:999px;margin-left:6px;background:color-mix(in srgb,var(--ink-3) 16%,transparent);color:var(--ink-2)}
+.events li .tag.real{background:color-mix(in srgb,var(--pass) 16%,transparent);color:var(--pass)}
+.events:empty::before{content:"No alerts yet.";display:block;padding:6px 0;color:var(--ink-3);font-size:13.5px}
+.triage{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.tsteps{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:t}
+@media(max-width:980px){.tsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tsteps{grid-template-columns:minmax(0,1fr)}}
+.tsteps li{counter-increment:t;min-width:0;opacity:.28;transition:opacity .4s}
+.tsteps li.on{opacity:1}
+.tsteps li b{display:flex;gap:8px;align-items:center;font-size:15px}
+.tsteps li b::before{content:counter(t);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:12.5px}
+.tsteps li p{margin-top:6px;color:var(--ink-2);font-size:14.5px}
+.mini-trace{margin-top:10px;display:grid;gap:4px}
+.mini-trace .r{display:grid;grid-template-columns:96px minmax(0,1fr) 54px;gap:6px;align-items:center;font-size:12px;color:var(--ink-2)}
+.mini-trace .b{height:10px;position:relative;background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:3px}
+.mini-trace .b i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--signal)}
+.mini-trace .b i.bad{background:var(--crit)}
+.mini-trace .r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.logs{margin:10px 0 0;font:11.5px/1.55 var(--mono);background:var(--code);color:#d6deeb;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-word;max-height:170px;overflow:auto}
+.logs:empty{display:none}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+@media(max-width:820px){.principles{grid-template-columns:1fr}}
+.pr{padding:22px 0;border-top:1px solid var(--line)}
+.pr h3{font-size:clamp(21px,2.2vw,26px);line-height:1.2;font-variation-settings:"wdth" 88;margin-bottom:8px;text-wrap:balance}
+.pr p{color:var(--ink-2);font-size:15.5px;max-width:62ch}
+.pr p + p{margin-top:8px}
+
+/* 90 days */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
+.phase{padding:24px;border-left:1px solid var(--line);min-width:0}
+.phase:first-child{border-left:0}
+@media(max-width:900px){.phase{border-left:0;border-top:1px solid var(--line)}.phase:first-child{border-top:0}}
+.phase .days{font-family:var(--display);font-size:40px;font-weight:800;line-height:1;font-variation-settings:"wdth" 75;color:var(--signal)}
+.phase h3{margin:6px 0 12px}
+.phase ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px}
+.phase li{margin-bottom:8px}
+.phase .done{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px}
+.phase .done b{display:block;color:var(--ink)}
+.phase .done span{color:var(--ink-2)}
+
+@media(max-width:520px){.sigs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.sig canvas{height:96px}.sig figcaption span{display:none}}
+footer{margin-top:96px;padding:36px 0 56px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+footer .big{font-family:var(--display);font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-.02em;font-variation-settings:"wdth" 85;line-height:1.1}
+footer .fine{font-size:13.5px;color:var(--ink-3);max-width:46ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:99;border-radius:8px}
+@media print{.bar,.actions,.theme,#samples,#demo,.tabs{display:none!important}body{background:#fff}.trace,.check,.tool{break-inside:avoid}section.s{padding-top:28px}}
+</style>
+</head>
+<body>
+<a class="sr" href="#fit">Skip to job requirements</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="who" href="#">Rohith</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <nav class="menu" id="siteMenu" aria-label="Sections">
+      <a href="#fit">Job fit</a>
+      <a href="#lab">Fault lab</a>
+      <a href="#samples">Work samples</a>
+      <a href="#cases">Case studies</a>
+      <a href="#thinking">Sizing and cost</a>
+      <a href="#approach">Approach</a>
+      <a href="#plan">First 90 days</a>
+      <a href="#incident">Runbook</a>
+      <div class="sep" role="presentation"></div>
+      <button class="theme" id="themeBtn" type="button">Switch to dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="name">Rohith</div>
+        <h1>Senior Observability Engineer (AWS ESS)</h1>
+      </div>
+      <div class="hero-side">
+        <dl class="brief">
+          <div><dt>Elastic Stack</dt><dd>10+ years in production<small>Elasticsearch, Logstash, Kibana, APM</small></dd></div>
+          <div><dt>Tracing and cloud</dt><dd>Dynatrace 6+ yrs, AWS 3.5 yrs<small>OneAgent, Smartscape, CloudWatch, S3</small></dd></div>
+          <div><dt>Platforms</dt><dd>Kubernetes and OpenShift<small>Telecom, aviation, banking</small></dd></div>
+          <div><dt>Applying for</dt><dd>McLean, VA, onsite<small>Contract or full-time</small></dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn solid" href="mailto:rohith2293@gmail.com?subject=Senior%20Observability%20Engineer%20(AWS%20ESS)">Email Rohith</a>
+          <a class="btn" href="#samples">See the work samples</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="trace" aria-label="Career shown as a distributed trace">
+      <div class="trace-head">
+        <span>Career trace for <span class="tid">rohith.observability-engineer</span></span>
+        <span class="legend"><span><span class="sw" style="background:var(--gcp)"></span>GCP</span><span><span class="sw" style="background:var(--aws)"></span>AWS</span><span><span class="sw" style="background:var(--signal)"></span>Skill in use</span></span>
+      </div>
+      <div class="axis" aria-hidden="true"><div></div><div class="ticks" id="ticks"></div><div></div></div>
+      <div id="spans"></div>
+      <div class="trace-foot">Select a role to see what was done there. Dates and tools are from the resume.</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="s" id="fit" aria-labelledby="fit-h">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="fit-h">Every requirement in the job description, checked</h2>
+      <p>Run like a synthetic check: each requirement against the evidence on the resume, with a link to proof you can open.</p>
+    </div>
+    <div class="check">
+      <div class="check-sum">
+        <div class="big">10<small>/10</small></div>
+        <div class="txt"><b>All requirements passing.</b><br>Including the three must-haves.</div>
+        <div class="musts">
+          <div class="must"><span class="ok" aria-hidden="true">✓</span>Elastic Stack <em>10+ yrs</em></div>
+          <div class="must"><span class="ok" aria-hidden="true">✓</span>Dynatrace <em>6+ yrs</em></div>
+          <div class="must"><span class="ok" aria-hidden="true">✓</span>AWS <em>3.5 yrs</em></div>
+        </div>
+      </div>
+      <div id="reqs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="lab" aria-labelledby="lab-h">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="lab-h">Break something and watch how it gets caught</h2>
+      <p>A small simulated system with its telemetry platform. Pick a failure. The same data is judged by two alerting designs: the static thresholds many teams start with, and the SLO burn-rate and platform rules Rohith designs. Then follow the triage path to the call.</p>
+    </div>
+
+    <div class="lab">
+      <div class="lab-top">
+        <div class="faults" role="group" aria-label="Choose a failure to inject">
+          <button type="button" data-fault="dep">Payment provider slows down</button>
+          <button type="button" data-fault="deploy">A bad deploy</button>
+          <button type="button" data-fault="node">A hot node is lost</button>
+          <button type="button" data-fault="flood">Debug logging left on</button>
+        </div>
+        <div class="clock"><span id="simClock">10:00</span><button type="button" class="reset" id="simReset">Reset</button></div>
+      </div>
+
+      <div class="lab-status" id="simStatus" aria-live="polite">The last hour was normal traffic with a few one-minute blips. Choose a failure to inject it at 10:00.</div>
+
+      <div class="sigs">
+        <figure class="sig"><figcaption>Bad requests <span>share of requests that failed or took over 1 s</span></figcaption><canvas id="g_bad" role="img" aria-label="Bad request share over the last 60 simulated minutes"></canvas></figure>
+        <figure class="sig"><figcaption>p95 latency <span>checkout, ms</span></figcaption><canvas id="g_lat" role="img" aria-label="p95 latency over the last 60 simulated minutes"></canvas></figure>
+        <figure class="sig"><figcaption>Ingest lag <span>seconds from event to searchable</span></figcaption><canvas id="g_lag" role="img" aria-label="Ingest lag over the last 60 simulated minutes"></canvas></figure>
+        <figure class="sig"><figcaption>Ingest rate <span>thousand events per second</span></figcaption><canvas id="g_rate" role="img" aria-label="Ingest rate over the last 60 simulated minutes"></canvas></figure>
+      </div>
+
+      <div class="verdicts">
+        <div class="verdict" id="v_static">
+          <h3>Static thresholds</h3>
+          <p class="rule-list">5xx over 1% for a minute; p95 over 700 ms for a minute; cluster not green; ingest over 2× normal. Every one pages.</p>
+          <div class="score"><div><b id="st_pages">0</b><span>pages</span></div><div><b id="st_noise">0</b><span>of them noise</span></div><div><b id="st_ttd">–</b><span>to detect the failure</span></div></div>
+          <ol class="events" id="st_events"></ol>
+        </div>
+        <div class="verdict mine" id="v_mine">
+          <h3>SLO burn rate and platform rules</h3>
+          <p class="rule-list">Page when the error budget burns 10× fast over 5 min and 2× over 30 min, ingest lag passes 120 s, or the cluster goes red. Yellow or a volume surge that lasts 10 min opens a ticket.</p>
+          <div class="score"><div><b id="mn_pages">0</b><span>pages</span></div><div><b id="mn_tickets">0</b><span>tickets</span></div><div><b id="mn_ttd">–</b><span>to detect the failure</span></div></div>
+          <ol class="events" id="mn_events"></ol>
+        </div>
+      </div>
+
+      <div class="triage" id="triage" hidden>
+        <h3>Triage path</h3>
+        <ol class="tsteps">
+          <li id="t1"><b>What moved</b><p></p></li>
+          <li id="t2"><b>Where</b><p></p><div class="mini-trace"></div></li>
+          <li id="t3"><b>Why</b><p></p><pre class="logs"></pre></li>
+          <li id="t4"><b>The call</b><p></p></li>
+        </ol>
+      </div>
+      <p class="note">Simulated data. Windows are scaled to fit a one-hour view; production burn-rate alerts typically pair 1-hour and 5-minute windows. SLO: 99.5% of checkout requests succeed in under 1 second.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="samples" aria-labelledby="samp-h">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="samp-h">Work samples</h2>
+      <p>Configs and code written the way they are used on the job, rebuilt on synthetic data with no employer systems or names. Most of them run together in the companion repo.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Work samples" id="sampleTabs"></div>
+    <div id="samplePanels"><div class="sample" id="s-logstash" data-title="Logstash" role="tabpanel">
+<dl class="meta"><dt>Problem</dt><dd>Teams log in different shapes: some JSON, some legacy plain text. Parsing both in one pipeline makes every change risky, and bad events either break indexing or disappear.</dd><dt>Design</dt><dd>One intake pipeline routes by shape to a JSON path and a legacy grok path. Both normalise to ECS fields and write to a data stream. Lines that still fail to parse go to their own stream; mapping rejects go to the dead-letter queue; a persistent queue absorbs bursts.</dd><dt>At scale</dt><dd>Run intake and processing on separate Logstash nodes, monitor pipeline event latency per plugin, and move simple JSON sources to Elastic Agent integrations to cut Logstash load.</dd><dt>Run it</dt><dd>Runs in the companion repo with docker compose up.</dd></dl>
+<div><div class="file-switch"><button aria-pressed="true">pipelines.yml</button><button aria-pressed="false">00-intake.conf</button><button aria-pressed="false">10-json-app.conf</button><button aria-pressed="false">20-legacy-app.conf</button><button aria-pressed="false">logstash.yml</button></div><div class="codebox"><div class="bar2"><span>logstash/config/pipelines.yml</span><button class="copy">Copy</button></div><pre><code class="language-yaml"># Pipeline-to-pipeline layout: one intake, two processing paths.
+# Keeps parsing for structured (JSON) and legacy (plain text) sources separate,
+# so a grok change for legacy apps never touches the JSON path.
+- pipeline.id: intake
+  path.config: &quot;/usr/share/logstash/pipeline/00-intake.conf&quot;
+- pipeline.id: json-app
+  path.config: &quot;/usr/share/logstash/pipeline/10-json-app.conf&quot;
+- pipeline.id: legacy-app
+  path.config: &quot;/usr/share/logstash/pipeline/20-legacy-app.conf&quot;
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>logstash/pipeline/00-intake.conf</span><button class="copy">Copy</button></div><pre><code class="language-ruby"># Intake: read the raw lines once, then route by shape.
+input {
+  file {
+    path =&gt; &quot;/var/log/app/*.log&quot;
+    start_position =&gt; &quot;beginning&quot;
+    sincedb_path =&gt; &quot;/usr/share/logstash/data/sincedb-app&quot;
+  }
+}
+
+output {
+  # Structured services write one JSON object per line.
+  if [message] =~ /^\s*\{/ {
+    pipeline { send_to =&gt; [&quot;json-app&quot;] }
+  } else {
+    pipeline { send_to =&gt; [&quot;legacy-app&quot;] }
+  }
+}
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>logstash/pipeline/10-json-app.conf</span><button class="copy">Copy</button></div><pre><code class="language-ruby"># Structured logs: parse JSON, normalise to ECS, write to a data stream.
+input { pipeline { address =&gt; &quot;json-app&quot; } }
+
+filter {
+  json {
+    source =&gt; &quot;message&quot;
+    target =&gt; &quot;app&quot;
+    tag_on_failure =&gt; [&quot;_json_parse_failure&quot;]
+  }
+
+  if &quot;_json_parse_failure&quot; not in [tags] {
+    # Field names differ between teams; map them to ECS once, here.
+    mutate {
+      rename =&gt; {
+        &quot;[app][level]&quot;        =&gt; &quot;[log][level]&quot;
+        &quot;[app][service]&quot;      =&gt; &quot;[service][name]&quot;
+        &quot;[app][trace_id]&quot;     =&gt; &quot;[trace][id]&quot;
+        &quot;[app][status]&quot;       =&gt; &quot;[http][response][status_code]&quot;
+        &quot;[app][duration_ms]&quot;  =&gt; &quot;[event][duration_ms]&quot;
+        &quot;[app][msg]&quot;          =&gt; &quot;[message]&quot;
+      }
+      lowercase =&gt; [&quot;[log][level]&quot;]
+      convert   =&gt; { &quot;[http][response][status_code]&quot; =&gt; &quot;integer&quot;
+                     &quot;[event][duration_ms]&quot;          =&gt; &quot;float&quot; }
+    }
+    date {
+      match  =&gt; [&quot;[app][ts]&quot;, &quot;ISO8601&quot;]
+      target =&gt; &quot;@timestamp&quot;
+    }
+    # event.duration in ECS is nanoseconds.
+    ruby {
+      code =&gt; &quot;d = event.get(&#x27;[event][duration_ms]&#x27;); event.set(&#x27;[event][duration]&#x27;, (d * 1_000_000).to_i) if d&quot;
+    }
+    mutate { remove_field =&gt; [&quot;app&quot;, &quot;[event][duration_ms]&quot;, &quot;[log][file]&quot;, &quot;host&quot;] }
+  }
+}
+
+output {
+  elasticsearch {
+    hosts               =&gt; [&quot;http://elasticsearch:9200&quot;]
+    data_stream         =&gt; &quot;true&quot;
+    data_stream_type    =&gt; &quot;logs&quot;
+    data_stream_dataset =&gt; &quot;app&quot;
+    data_stream_namespace =&gt; &quot;demo&quot;
+  }
+}
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>logstash/pipeline/20-legacy-app.conf</span><button class="copy">Copy</button></div><pre><code class="language-ruby"># Legacy plain-text logs, e.g.
+#   2026-12-13 10:42:07,311 ERROR [payments] timeout after 3000ms order=81234
+input { pipeline { address =&gt; &quot;legacy-app&quot; } }
+
+filter {
+  grok {
+    match =&gt; {
+      &quot;message&quot; =&gt; &quot;^%{TIMESTAMP_ISO8601:[app][ts]}\s+%{LOGLEVEL:[log][level]}\s+\[%{DATA:[service][name]}\]\s+%{GREEDYDATA:[app][text]}$&quot;
+    }
+    tag_on_failure =&gt; [&quot;_grok_legacy_failure&quot;]
+  }
+
+  if &quot;_grok_legacy_failure&quot; not in [tags] {
+    date {
+      match  =&gt; [&quot;[app][ts]&quot;, &quot;yyyy-MM-dd HH:mm:ss,SSS&quot;, &quot;ISO8601&quot;]
+      target =&gt; &quot;@timestamp&quot;
+    }
+    # Pull &quot;timeout after 3000ms&quot; into a numeric field so it can be charted.
+    grok {
+      match =&gt; { &quot;[app][text]&quot; =&gt; &quot;timeout after %{NUMBER:[event][duration_ms]:float}ms&quot; }
+      tag_on_failure =&gt; []
+    }
+    mutate {
+      lowercase =&gt; [&quot;[log][level]&quot;]
+      replace   =&gt; { &quot;message&quot; =&gt; &quot;%{[app][text]}&quot; }
+      add_field =&gt; { &quot;[labels][log_format]&quot; =&gt; &quot;legacy&quot; }
+      remove_field =&gt; [&quot;app&quot;]
+    }
+  }
+}
+
+output {
+  # Lines that still do not parse go to their own stream so they are visible, not lost.
+  if &quot;_grok_legacy_failure&quot; in [tags] {
+    elasticsearch {
+      hosts =&gt; [&quot;http://elasticsearch:9200&quot;]
+      data_stream =&gt; &quot;true&quot;
+      data_stream_dataset =&gt; &quot;app_unparsed&quot;
+      data_stream_namespace =&gt; &quot;demo&quot;
+    }
+  } else {
+    elasticsearch {
+      hosts =&gt; [&quot;http://elasticsearch:9200&quot;]
+      data_stream =&gt; &quot;true&quot;
+      data_stream_dataset =&gt; &quot;app&quot;
+      data_stream_namespace =&gt; &quot;demo&quot;
+    }
+  }
+}
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>logstash/config/logstash.yml</span><button class="copy">Copy</button></div><pre><code class="language-yaml">http.host: &quot;0.0.0.0&quot;
+# Events Elasticsearch rejects (mapping conflicts, bad types) land here instead of being dropped.
+dead_letter_queue.enable: true
+dead_letter_queue.max_bytes: 512mb
+# Persistent queue absorbs bursts when Elasticsearch slows down.
+queue.type: persisted
+queue.max_bytes: 1gb
+</code></pre></div></div></div>
+<div class="sample" id="s-ilm" data-title="ILM &amp; snapshots" role="tabpanel">
+<dl class="meta"><dt>Problem</dt><dd>Log volume grows, every index sits on expensive hot disks, and retention is set by hand per index.</dd><dt>Design</dt><dd>Rollover on primary shard size or age; shrink and force-merge in warm; drop replicas in cold; searchable snapshots on S3 for frozen; delete at 365 days. The index template attaches the policy to every logs-app-* data stream with ECS mappings and best_compression.</dd><dt>At scale</dt><dd>Separate policies per retention class (security, audit, app debug), alert when an index is stuck in an ILM step, and check frozen-tier search latency against what users accept.</dd><dt>Run it</dt><dd>Runs in the companion repo with docker compose up.</dd></dl>
+<div><div class="file-switch"><button aria-pressed="true">ilm-policy.json</button><button aria-pressed="false">index-template.json</button><button aria-pressed="false">slm-policy.json</button><button aria-pressed="false">s3-repository.json</button></div><div class="codebox"><div class="bar2"><span>elasticsearch/ilm-policy.json</span><button class="copy">Copy</button></div><pre><code class="language-json">{
+  &quot;policy&quot;: {
+    &quot;_meta&quot;: {
+      &quot;description&quot;: &quot;App logs: 7d hot, 30d warm, 90d cold, frozen on S3 to 365d. Sizes and ages are examples; set them from ingest volume and the retention rule.&quot;
+    },
+    &quot;phases&quot;: {
+      &quot;hot&quot;: {
+        &quot;actions&quot;: {
+          &quot;rollover&quot;: {
+            &quot;max_primary_shard_size&quot;: &quot;50gb&quot;,
+            &quot;max_age&quot;: &quot;1d&quot;
+          },
+          &quot;set_priority&quot;: { &quot;priority&quot;: 100 }
+        }
+      },
+      &quot;warm&quot;: {
+        &quot;min_age&quot;: &quot;7d&quot;,
+        &quot;actions&quot;: {
+          &quot;shrink&quot;: { &quot;number_of_shards&quot;: 1 },
+          &quot;forcemerge&quot;: { &quot;max_num_segments&quot;: 1 },
+          &quot;allocate&quot;: { &quot;number_of_replicas&quot;: 1 },
+          &quot;set_priority&quot;: { &quot;priority&quot;: 50 }
+        }
+      },
+      &quot;cold&quot;: {
+        &quot;min_age&quot;: &quot;30d&quot;,
+        &quot;actions&quot;: {
+          &quot;allocate&quot;: { &quot;number_of_replicas&quot;: 0 },
+          &quot;set_priority&quot;: { &quot;priority&quot;: 0 }
+        }
+      },
+      &quot;frozen&quot;: {
+        &quot;min_age&quot;: &quot;90d&quot;,
+        &quot;actions&quot;: {
+          &quot;searchable_snapshot&quot;: { &quot;snapshot_repository&quot;: &quot;s3-logs-archive&quot; }
+        }
+      },
+      &quot;delete&quot;: {
+        &quot;min_age&quot;: &quot;365d&quot;,
+        &quot;actions&quot;: { &quot;delete&quot;: {} }
+      }
+    }
+  }
+}
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>elasticsearch/index-template.json</span><button class="copy">Copy</button></div><pre><code class="language-json">{
+  &quot;index_patterns&quot;: [&quot;logs-app-*&quot;],
+  &quot;data_stream&quot;: {},
+  &quot;priority&quot;: 200,
+  &quot;_meta&quot;: { &quot;owner&quot;: &quot;observability-platform&quot;, &quot;description&quot;: &quot;App logs data stream, ECS-aligned&quot; },
+  &quot;template&quot;: {
+    &quot;settings&quot;: {
+      &quot;index.lifecycle.name&quot;: &quot;logs-app&quot;,
+      &quot;index.number_of_shards&quot;: 1,
+      &quot;index.number_of_replicas&quot;: 0,
+      &quot;index.refresh_interval&quot;: &quot;5s&quot;,
+      &quot;index.codec&quot;: &quot;best_compression&quot;,
+      &quot;index.mapping.total_fields.limit&quot;: 1000
+    },
+    &quot;mappings&quot;: {
+      &quot;dynamic&quot;: &quot;true&quot;,
+      &quot;dynamic_templates&quot;: [
+        { &quot;strings_as_keyword&quot;: {
+            &quot;match_mapping_type&quot;: &quot;string&quot;,
+            &quot;mapping&quot;: { &quot;type&quot;: &quot;keyword&quot;, &quot;ignore_above&quot;: 1024 } } }
+      ],
+      &quot;properties&quot;: {
+        &quot;@timestamp&quot;:   { &quot;type&quot;: &quot;date&quot; },
+        &quot;message&quot;:      { &quot;type&quot;: &quot;match_only_text&quot; },
+        &quot;log&quot;:          { &quot;properties&quot;: { &quot;level&quot;: { &quot;type&quot;: &quot;keyword&quot; } } },
+        &quot;service&quot;:      { &quot;properties&quot;: { &quot;name&quot;: { &quot;type&quot;: &quot;keyword&quot; }, &quot;version&quot;: { &quot;type&quot;: &quot;keyword&quot; } } },
+        &quot;trace&quot;:        { &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;keyword&quot; } } },
+        &quot;http&quot;:         { &quot;properties&quot;: { &quot;response&quot;: { &quot;properties&quot;: { &quot;status_code&quot;: { &quot;type&quot;: &quot;short&quot; } } } } },
+        &quot;event&quot;:        { &quot;properties&quot;: { &quot;duration&quot;: { &quot;type&quot;: &quot;long&quot; } } },
+        &quot;labels&quot;:       { &quot;type&quot;: &quot;object&quot;, &quot;dynamic&quot;: true }
+      }
+    }
+  }
+}
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>elasticsearch/slm-policy.json</span><button class="copy">Copy</button></div><pre><code class="language-json">{
+  &quot;schedule&quot;: &quot;0 30 1 * * ?&quot;,
+  &quot;name&quot;: &quot;&lt;nightly-snap-{now/d}&gt;&quot;,
+  &quot;repository&quot;: &quot;local-fs&quot;,
+  &quot;config&quot;: {
+    &quot;indices&quot;: [&quot;logs-*&quot;, &quot;.kibana*&quot;],
+    &quot;include_global_state&quot;: false,
+    &quot;ignore_unavailable&quot;: true
+  },
+  &quot;retention&quot;: {
+    &quot;expire_after&quot;: &quot;30d&quot;,
+    &quot;min_count&quot;: 5,
+    &quot;max_count&quot;: 50
+  }
+}
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>elasticsearch/s3-repository.json</span><button class="copy">Copy</button></div><pre><code class="language-json">{
+  &quot;type&quot;: &quot;s3&quot;,
+  &quot;settings&quot;: {
+    &quot;bucket&quot;: &quot;example-observability-snapshots&quot;,
+    &quot;base_path&quot;: &quot;es/prod-logs&quot;,
+    &quot;server_side_encryption&quot;: true,
+    &quot;max_restore_bytes_per_sec&quot;: &quot;200mb&quot;
+  }
+}
+</code></pre></div></div></div>
+<div class="sample" id="s-watcher" data-title="Watcher to PagerDuty" role="tabpanel">
+<dl class="meta"><dt>Problem</dt><dd>Alerts that fire every minute for the same issue train on-call to ignore them.</dd><dt>Design</dt><dd>One watch per symptom: 5xx count for a service over 5 minutes against a threshold stored in metadata. Throttled for 15 minutes, sent to the PagerDuty Events API v2 with a fixed dedup key, so one incident is one page with the runbook link and current value.</dd><dt>At scale</dt><dd>Generate watches from a template per service, keep thresholds in Git with review, and add burn-rate alerts on SLOs for services that have them.</dd><dt>Run it</dt><dd>Runs in the companion repo with docker compose up.</dd></dl>
+<div><div class="codebox"><div class="bar2"><span>alerting/watch-error-spike.json</span><button class="copy">Copy</button></div><pre><code class="language-json">{
+  &quot;metadata&quot;: {
+    &quot;service&quot;: &quot;checkout-service&quot;,
+    &quot;threshold&quot;: 25,
+    &quot;runbook&quot;: &quot;https://example.internal/runbooks/checkout-5xx&quot;
+  },
+  &quot;trigger&quot;: { &quot;schedule&quot;: { &quot;interval&quot;: &quot;1m&quot; } },
+  &quot;input&quot;: {
+    &quot;search&quot;: {
+      &quot;request&quot;: {
+        &quot;indices&quot;: [&quot;logs-app-*&quot;],
+        &quot;body&quot;: {
+          &quot;size&quot;: 0,
+          &quot;query&quot;: {
+            &quot;bool&quot;: {
+              &quot;filter&quot;: [
+                { &quot;range&quot;: { &quot;@timestamp&quot;: { &quot;gte&quot;: &quot;now-5m&quot; } } },
+                { &quot;term&quot;:  { &quot;service.name&quot;: &quot;checkout-service&quot; } },
+                { &quot;range&quot;: { &quot;http.response.status_code&quot;: { &quot;gte&quot;: 500 } } }
+              ]
+            }
+          },
+          &quot;aggs&quot;: {
+            &quot;by_status&quot;: { &quot;terms&quot;: { &quot;field&quot;: &quot;http.response.status_code&quot;, &quot;size&quot;: 5 } }
+          }
+        }
+      }
+    }
+  },
+  &quot;condition&quot;: {
+    &quot;compare&quot;: { &quot;ctx.payload.hits.total&quot;: { &quot;gte&quot;: &quot;{{ctx.metadata.threshold}}&quot; } }
+  },
+  &quot;throttle_period&quot;: &quot;15m&quot;,
+  &quot;actions&quot;: {
+    &quot;page_oncall&quot;: {
+      &quot;webhook&quot;: {
+        &quot;scheme&quot;: &quot;https&quot;,
+        &quot;host&quot;: &quot;events.pagerduty.com&quot;,
+        &quot;port&quot;: 443,
+        &quot;method&quot;: &quot;post&quot;,
+        &quot;path&quot;: &quot;/v2/enqueue&quot;,
+        &quot;headers&quot;: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+        &quot;body&quot;: &quot;{\&quot;routing_key\&quot;:\&quot;&lt;PAGERDUTY_ROUTING_KEY&gt;\&quot;,\&quot;event_action\&quot;:\&quot;trigger\&quot;,\&quot;dedup_key\&quot;:\&quot;checkout-5xx-spike\&quot;,\&quot;payload\&quot;:{\&quot;summary\&quot;:\&quot;checkout-service: {{ctx.payload.hits.total}} HTTP 5xx in 5m (threshold {{ctx.metadata.threshold}})\&quot;,\&quot;source\&quot;:\&quot;elasticsearch-watcher\&quot;,\&quot;severity\&quot;:\&quot;critical\&quot;,\&quot;component\&quot;:\&quot;checkout-service\&quot;,\&quot;custom_details\&quot;:{\&quot;runbook\&quot;:\&quot;{{ctx.metadata.runbook}}\&quot;,\&quot;watch_id\&quot;:\&quot;{{ctx.watch_id}}\&quot;}}}&quot;
+      }
+    }
+  }
+}
+</code></pre></div></div></div>
+<div class="sample" id="s-health" data-title="Health check" role="tabpanel">
+<dl class="meta"><dt>Problem</dt><dd>During an incident, on-call needs the cluster state, the worst nodes and the reason shards are unassigned in one view, not five API calls.</dd><dt>Design</dt><dd>Standard-library Python that calls cluster health, CAT nodes and CAT shards, flags heap and disk over thresholds, and asks allocation explain about the first unassigned shards. Exit codes 0/1/2 let cron, Jenkins or a Kubernetes CronJob fail loudly.</dd><dt>At scale</dt><dd>Run it per cluster from a scheduler, ship its output into Elasticsearch, and post the summary to the incident channel automatically.</dd><dt>Run it</dt><dd>Runs in the companion repo with docker compose up.</dd></dl>
+<div><div class="file-switch"><button aria-pressed="true">es_health_check.py</button><button aria-pressed="false">bootstrap.sh</button></div><div class="codebox"><div class="bar2"><span>scripts/es_health_check.py</span><button class="copy">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;Elasticsearch health check for on-call use.
+
+Pulls cluster health, node heap/disk and unassigned shards from the CAT and
+cluster APIs, explains why shards are unassigned, and prints a short report.
+Exit code: 0 green, 1 yellow, 2 red or unreachable - so it can run from cron,
+Jenkins or a Kubernetes CronJob and fail loudly.
+
+Usage:
+    python3 es_health_check.py --url http://localhost:9200 [--api-key KEY]
+                               [--heap-warn 85] [--disk-warn 80]
+Standard library only.
+&quot;&quot;&quot;
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.request
+
+
+def call(base, path, api_key=None, method=&quot;GET&quot;, body=None):
+    req = urllib.request.Request(base.rstrip(&quot;/&quot;) + path, method=method)
+    req.add_header(&quot;Accept&quot;, &quot;application/json&quot;)
+    if api_key:
+        req.add_header(&quot;Authorization&quot;, f&quot;ApiKey {api_key}&quot;)
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        req.add_header(&quot;Content-Type&quot;, &quot;application/json&quot;)
+    with urllib.request.urlopen(req, data=data, timeout=15) as resp:
+        return json.loads(resp.read() or b&quot;null&quot;)
+
+
+def explain(base, api_key, shard):
+    &quot;&quot;&quot;Ask the cluster why one specific shard is unassigned.&quot;&quot;&quot;
+    try:
+        res = call(base, &quot;/_cluster/allocation/explain&quot;, api_key, &quot;POST&quot;,
+                   {&quot;index&quot;: shard[&quot;index&quot;], &quot;shard&quot;: int(shard[&quot;shard&quot;]),
+                    &quot;primary&quot;: shard[&quot;prirep&quot;] == &quot;p&quot;})
+        return res.get(&quot;allocate_explanation&quot;) or res.get(&quot;unassigned_info&quot;, {}).get(&quot;reason&quot;, &quot;unknown&quot;)
+    except urllib.error.HTTPError as e:
+        return f&quot;explain failed: HTTP {e.code}&quot;
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;--url&quot;, default=&quot;http://localhost:9200&quot;)
+    ap.add_argument(&quot;--api-key&quot;)
+    ap.add_argument(&quot;--heap-warn&quot;, type=int, default=85)
+    ap.add_argument(&quot;--disk-warn&quot;, type=int, default=80)
+    a = ap.parse_args()
+
+    try:
+        health = call(a.url, &quot;/_cluster/health&quot;, a.api_key)
+        nodes = call(a.url, &quot;/_cat/nodes?format=json&amp;h=name,node.role,heap.percent,disk.used_percent,cpu&quot;, a.api_key)
+        shards = call(a.url, &quot;/_cat/shards?format=json&amp;h=index,shard,prirep,state,unassigned.reason&quot;, a.api_key)
+    except (urllib.error.URLError, TimeoutError) as e:
+        print(f&quot;CRITICAL: cannot reach {a.url}: {e}&quot;)
+        return 2
+
+    status = health[&quot;status&quot;]
+    print(f&quot;Cluster {health[&#x27;cluster_name&#x27;]}: {status.upper()} | nodes {health[&#x27;number_of_nodes&#x27;]} | &quot;
+          f&quot;active shards {health[&#x27;active_shards_percent_as_number&#x27;]:.1f}% | &quot;
+          f&quot;unassigned {health[&#x27;unassigned_shards&#x27;]} | pending tasks {health[&#x27;number_of_pending_tasks&#x27;]}&quot;)
+
+    print(&quot;\nNodes&quot;)
+    for n in sorted(nodes, key=lambda n: n[&quot;name&quot;]):
+        heap = int(n[&quot;heap.percent&quot;] or 0)
+        disk = float(n[&quot;disk.used_percent&quot;] or 0)
+        flags = []
+        if heap &gt;= a.heap_warn:
+            flags.append(&quot;HEAP&quot;)
+        if disk &gt;= a.disk_warn:
+            flags.append(&quot;DISK&quot;)
+        print(f&quot;  {n[&#x27;name&#x27;]:&lt;24} roles={n[&#x27;node.role&#x27;]:&lt;10} heap={heap:&gt;3}% disk={disk:&gt;5.1f}% &quot;
+              f&quot;cpu={n[&#x27;cpu&#x27;]:&gt;3}% {&#x27; &#x27;.join(&#x27;!&#x27; + f for f in flags)}&quot;)
+
+    unassigned = [s for s in shards if s[&quot;state&quot;] == &quot;UNASSIGNED&quot;]
+    if unassigned:
+        print(f&quot;\nUnassigned shards ({len(unassigned)}) - first 5 explained&quot;)
+        for s in unassigned[:5]:
+            kind = &quot;primary&quot; if s[&quot;prirep&quot;] == &quot;p&quot; else &quot;replica&quot;
+            print(f&quot;  {s[&#x27;index&#x27;]}[{s[&#x27;shard&#x27;]}] {kind} reason={s[&#x27;unassigned.reason&#x27;]}&quot;)
+            print(f&quot;    -&gt; {explain(a.url, a.api_key, s)}&quot;)
+
+    return {&quot;green&quot;: 0, &quot;yellow&quot;: 1}.get(status, 2)
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>scripts/bootstrap.sh</span><button class="copy">Copy</button></div><pre><code class="language-bash">#!/bin/sh
+# Loads platform objects into the demo cluster. Safe to re-run (PUTs are idempotent).
+set -eu
+ES=&quot;${ES_URL:-http://elasticsearch:9200}&quot;
+
+put() {  # put &lt;path&gt; &lt;file&gt;
+  code=$(curl -s -o /tmp/resp -w &#x27;%{http_code}&#x27; -X PUT &quot;$ES$1&quot; \
+         -H &#x27;Content-Type: application/json&#x27; --data-binary @&quot;$2&quot;)
+  echo &quot;PUT $1 -&gt; $code&quot;
+  case &quot;$code&quot; in 2*) ;; *) cat /tmp/resp; echo; exit 1 ;; esac
+}
+
+# Snapshot repository on the local volume (production uses s3-repository.json).
+code=$(curl -s -o /tmp/resp -w &#x27;%{http_code}&#x27; -X PUT &quot;$ES/_snapshot/local-fs&quot; \
+       -H &#x27;Content-Type: application/json&#x27; \
+       -d &#x27;{&quot;type&quot;:&quot;fs&quot;,&quot;settings&quot;:{&quot;location&quot;:&quot;/usr/share/elasticsearch/snapshots&quot;}}&#x27;)
+echo &quot;PUT /_snapshot/local-fs -&gt; $code&quot;
+
+put /_ilm/policy/logs-app            /es/ilm-policy-local.json
+put /_index_template/logs-app        /es/index-template.json
+put /_slm/policy/nightly-snapshots   /es/slm-policy.json
+put /_watcher/watch/checkout-5xx-spike /alerting/watch-error-spike.json
+
+echo &quot;bootstrap complete&quot;
+</code></pre></div></div></div>
+<div class="sample" id="s-otel" data-title="OpenTelemetry" role="tabpanel">
+<dl class="meta"><dt>Problem</dt><dd>Services need traces that land in Elastic APM and can be joined to their logs, without each team configuring exporters differently.</dd><dt>Design</dt><dd>Services send OTLP to a central Collector with memory limiting, batching and environment tagging, which exports to the APM Server. The demo service writes trace.id into every JSON log line, so Kibana goes from a slow trace to its logs in one search. The Elastic Agent DaemonSet and Terraform show collection on EKS or OpenShift.</dd><dt>At scale</dt><dd>Run the Collector as an agent per node plus a gateway tier, add tail-based sampling at the gateway, and authenticate with API keys over TLS.</dd><dt>Run it</dt><dd>Collector and demo service run with docker compose up; the Kubernetes and Terraform files need a cluster.</dd></dl>
+<div><div class="file-switch"><button aria-pressed="true">otel-collector.yaml</button><button aria-pressed="false">app.py</button><button aria-pressed="false">elastic-agent-daemonset.yaml</button><button aria-pressed="false">main.tf</button></div><div class="codebox"><div class="bar2"><span>otel/otel-collector.yaml</span><button class="copy">Copy</button></div><pre><code class="language-yaml"># OpenTelemetry Collector: receive OTLP from services, export to Elastic APM.
+receivers:
+  otlp:
+    protocols:
+      grpc: { endpoint: 0.0.0.0:4317 }
+      http: { endpoint: 0.0.0.0:4318 }
+
+processors:
+  memory_limiter:          # protects the collector before it protects anything else
+    check_interval: 1s
+    limit_mib: 400
+    spike_limit_mib: 100
+  resource:
+    attributes:
+      - key: deployment.environment
+        value: demo
+        action: upsert
+  batch:
+    send_batch_size: 1024
+    timeout: 5s
+
+exporters:
+  otlp/elastic:
+    endpoint: apm-server:8200
+    tls:
+      insecure: true       # demo only; production uses TLS + an APM secret token / API key header
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers:  [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters:  [otlp/elastic]
+    metrics:
+      receivers:  [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters:  [otlp/elastic]
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>demo-app/app.py</span><button class="copy">Copy</button></div><pre><code class="language-python">&quot;&quot;&quot;checkout-service: a tiny instrumented service for the demo stack.
+
+Writes JSON logs (with trace.id for log-trace correlation) and a few legacy
+plain-text lines, sends traces via OpenTelemetry, and generates its own traffic
+so the dashboards have data a minute after `docker compose up`.
+&quot;&quot;&quot;
+import json
+import logging
+import os
+import random
+import threading
+import time
+import urllib.request
+from datetime import datetime, timezone
+
+from flask import Flask, jsonify
+from opentelemetry import trace
+
+ERROR_RATE = float(os.getenv(&quot;ERROR_RATE&quot;, &quot;0.05&quot;))
+LOG_DIR = &quot;/var/log/app&quot;
+os.makedirs(LOG_DIR, exist_ok=True)
+
+app = Flask(__name__)
+tracer = trace.get_tracer(&quot;checkout-service&quot;)
+logging.getLogger(&quot;werkzeug&quot;).setLevel(logging.WARNING)
+_lock = threading.Lock()
+
+
+def write(line, file=&quot;checkout.log&quot;):
+    with _lock, open(os.path.join(LOG_DIR, file), &quot;a&quot;) as f:
+        f.write(line + &quot;\n&quot;)
+
+
+def log_json(level, msg, status, duration_ms):
+    ctx = trace.get_current_span().get_span_context()
+    write(json.dumps({
+        &quot;ts&quot;: datetime.now(timezone.utc).isoformat(),
+        &quot;level&quot;: level.upper(),
+        &quot;service&quot;: &quot;checkout-service&quot;,
+        &quot;trace_id&quot;: format(ctx.trace_id, &quot;032x&quot;) if ctx.is_valid else None,
+        &quot;status&quot;: status,
+        &quot;duration_ms&quot;: round(duration_ms, 1),
+        &quot;msg&quot;: msg,
+    }))
+
+
+@app.route(&quot;/checkout&quot;)
+def checkout():
+    start = time.perf_counter()
+    with tracer.start_as_current_span(&quot;price-cart&quot;):
+        time.sleep(random.uniform(0.01, 0.05))
+    with tracer.start_as_current_span(&quot;charge-card&quot;) as span:
+        slow = random.random() &lt; 0.08
+        time.sleep(random.uniform(0.4, 1.2) if slow else random.uniform(0.02, 0.12))
+        failed = random.random() &lt; ERROR_RATE
+        span.set_attribute(&quot;payment.slow&quot;, slow)
+    ms = (time.perf_counter() - start) * 1000
+    if failed:
+        log_json(&quot;error&quot;, &quot;payment gateway returned 502&quot;, 502, ms)
+        return jsonify(error=&quot;payment failed&quot;), 502
+    log_json(&quot;info&quot;, &quot;order placed&quot;, 200, ms)
+    return jsonify(ok=True)
+
+
+@app.route(&quot;/health&quot;)
+def health():
+    return &quot;ok&quot;
+
+
+def traffic():
+    &quot;&quot;&quot;Self-load: ~5 req/s, plus an occasional legacy-format line for the grok path.&quot;&quot;&quot;
+    time.sleep(5)
+    while True:
+        try:
+            urllib.request.urlopen(&quot;http://localhost:8080/checkout&quot;, timeout=5).read()
+        except Exception:
+            pass
+        if random.random() &lt; 0.02:
+            stamp = datetime.now().strftime(&quot;%Y-%m-%d %H:%M:%S,%f&quot;)[:-3]
+            write(f&quot;{stamp} ERROR [payments-legacy] timeout after {random.choice([3000, 5000])}ms &quot;
+                  f&quot;order={random.randint(10000, 99999)}&quot;, &quot;legacy.log&quot;)
+        time.sleep(0.2)
+
+
+if __name__ == &quot;__main__&quot;:
+    threading.Thread(target=traffic, daemon=True).start()
+    app.run(host=&quot;0.0.0.0&quot;, port=8080)
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>deploy/k8s/elastic-agent-daemonset.yaml</span><button class="copy">Copy</button></div><pre><code class="language-yaml"># Fleet-managed Elastic Agent on every node (EKS or OpenShift).
+# Enrollment token and Fleet URL come from a Secret created by Terraform/CI, not from this file.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: elastic-agent
+  namespace: observability
+  labels: { app: elastic-agent }
+spec:
+  selector:
+    matchLabels: { app: elastic-agent }
+  template:
+    metadata:
+      labels: { app: elastic-agent }
+    spec:
+      serviceAccountName: elastic-agent
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          effect: NoSchedule
+      containers:
+        - name: elastic-agent
+          image: docker.elastic.co/elastic-agent/elastic-agent:8.17.0
+          env:
+            - { name: FLEET_ENROLL, value: &quot;1&quot; }
+            - name: FLEET_URL
+              valueFrom: { secretKeyRef: { name: fleet-enrollment, key: url } }
+            - name: FLEET_ENROLLMENT_TOKEN
+              valueFrom: { secretKeyRef: { name: fleet-enrollment, key: token } }
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+          securityContext:
+            runAsUser: 0          # needs to read container logs on the host
+          resources:
+            requests: { cpu: 100m, memory: 400Mi }
+            limits:   { memory: 800Mi }
+          volumeMounts:
+            - { name: varlog,       mountPath: /var/log, readOnly: true }
+            - { name: varlibdocker, mountPath: /var/lib/docker/containers, readOnly: true }
+            - { name: agent-data,   mountPath: /usr/share/elastic-agent/state }
+      volumes:
+        - { name: varlog,       hostPath: { path: /var/log } }
+        - { name: varlibdocker, hostPath: { path: /var/lib/docker/containers } }
+        - { name: agent-data,   hostPath: { path: /var/lib/elastic-agent/state, type: DirectoryOrCreate } }
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>deploy/terraform/main.tf</span><button class="copy">Copy</button></div><pre><code class="language-hcl"># Installs the ECK operator on an existing EKS cluster and stores the Fleet
+# enrollment secret used by the Elastic Agent DaemonSet.
+terraform {
+  required_providers {
+    helm       = { source = &quot;hashicorp/helm&quot;,       version = &quot;~&gt; 2.15&quot; }
+    kubernetes = { source = &quot;hashicorp/kubernetes&quot;, version = &quot;~&gt; 2.32&quot; }
+  }
+}
+
+variable &quot;kubeconfig_path&quot; { type = string }
+variable &quot;fleet_url&quot;       { type = string }
+variable &quot;fleet_enrollment_token&quot; {
+  type      = string
+  sensitive = true
+}
+
+provider &quot;kubernetes&quot; { config_path = var.kubeconfig_path }
+provider &quot;helm&quot; {
+  kubernetes { config_path = var.kubeconfig_path }
+}
+
+resource &quot;kubernetes_namespace&quot; &quot;observability&quot; {
+  metadata { name = &quot;observability&quot; }
+}
+
+resource &quot;helm_release&quot; &quot;eck_operator&quot; {
+  name             = &quot;elastic-operator&quot;
+  repository       = &quot;https://helm.elastic.co&quot;
+  chart            = &quot;eck-operator&quot;
+  namespace        = &quot;elastic-system&quot;
+  create_namespace = true
+}
+
+resource &quot;kubernetes_secret&quot; &quot;fleet_enrollment&quot; {
+  metadata {
+    name      = &quot;fleet-enrollment&quot;
+    namespace = kubernetes_namespace.observability.metadata[0].name
+  }
+  data = {
+    url   = var.fleet_url
+    token = var.fleet_enrollment_token
+  }
+}
+</code></pre></div></div></div>
+<div class="sample" id="s-synthetics" data-title="Synthetics + RUM" role="tabpanel">
+<dl class="meta"><dt>Problem</dt><dd>Backend metrics can look healthy while customers cannot log in.</dd><dt>Design</dt><dd>An Elastic Synthetics browser journey (Playwright) signs in with a test account from a private location inside the VPC and fails if the account status takes longer than 3 seconds. The RUM agent measures real page loads and JS errors and links them to backend traces.</dd><dt>At scale</dt><dd>One journey per critical user flow, owned by the team that owns the flow, with monitor status feeding the same alerting rules as backend SLOs.</dd><dt>Run it</dt><dd>Reference sample: needs a Kibana/Fleet endpoint or a Dynatrace tenant, so it is not part of docker compose up.</dd></dl>
+<div><div class="file-switch"><button aria-pressed="true">login.journey.ts</button><button aria-pressed="false">synthetics.config.ts</button><button aria-pressed="false">rum-init.js</button></div><div class="codebox"><div class="bar2"><span>synthetics/journeys/login.journey.ts</span><button class="copy">Copy</button></div><pre><code class="language-typescript">// Elastic Synthetics browser journey (Playwright under the hood).
+// Push with:  npx @elastic/synthetics push --auth $SYNTHETICS_API_KEY
+import { journey, step, monitor, expect } from &#x27;@elastic/synthetics&#x27;;
+
+journey(&#x27;Customer login and account status&#x27;, ({ page, params }) =&gt; {
+  monitor.use({
+    id: &#x27;customer-login&#x27;,
+    schedule: 5,                                   // minutes
+    privateLocations: [&#x27;aws-us-east-1-private&#x27;],   // runs inside the VPC
+    tags: [&#x27;tier:customer-facing&#x27;, &#x27;team:identity&#x27;],
+  });
+
+  step(&#x27;Open login page&#x27;, async () =&gt; {
+    await page.goto(`${params.baseUrl}/login`);
+    await expect(page.getByRole(&#x27;heading&#x27;, { name: &#x27;Sign in&#x27; })).toBeVisible();
+  });
+
+  step(&#x27;Sign in with the synthetic test account&#x27;, async () =&gt; {
+    await page.getByLabel(&#x27;Email&#x27;).fill(params.testUser);
+    await page.getByLabel(&#x27;Password&#x27;).fill(params.testPassword);   // stored as a secret param
+    await page.getByRole(&#x27;button&#x27;, { name: &#x27;Sign in&#x27; }).click();
+    await page.waitForURL(&#x27;**/account&#x27;);
+  });
+
+  step(&#x27;Account status loads within budget&#x27;, async () =&gt; {
+    const started = Date.now();
+    await expect(page.getByTestId(&#x27;service-status&#x27;)).toHaveText(/Active/, { timeout: 10_000 });
+    const ms = Date.now() - started;
+    // Fail the step (and the monitor) if the status widget is slower than the 3 s budget.
+    expect(ms).toBeLessThan(3_000);
+  });
+});
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>synthetics/synthetics.config.ts</span><button class="copy">Copy</button></div><pre><code class="language-typescript">import type { SyntheticsConfig } from &#x27;@elastic/synthetics&#x27;;
+
+export default (env: string) =&gt; {
+  const config: SyntheticsConfig = {
+    params: {
+      baseUrl: env === &#x27;production&#x27; ? &#x27;https://www.example.com&#x27; : &#x27;https://staging.example.com&#x27;,
+      testUser: process.env.SYNTH_TEST_USER ?? &#x27;&#x27;,
+      testPassword: process.env.SYNTH_TEST_PASSWORD ?? &#x27;&#x27;,
+    },
+    playwrightOptions: { ignoreHTTPSErrors: false },
+    monitor: {
+      schedule: 10,
+      privateLocations: [&#x27;aws-us-east-1-private&#x27;],
+    },
+    project: {
+      id: &#x27;customer-journeys&#x27;,
+      url: process.env.KIBANA_URL ?? &#x27;http://localhost:5601&#x27;,
+      space: &#x27;default&#x27;,
+    },
+  };
+  return config;
+};
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>rum/rum-init.js</span><button class="copy">Copy</button></div><pre><code class="language-javascript">// Elastic RUM agent: page loads, route changes, JS errors and user interactions,
+// linked to backend traces through distributedTracingOrigins.
+import { init as initApm } from &#x27;@elastic/apm-rum&#x27;;
+
+const apm = initApm({
+  serviceName: &#x27;customer-portal-web&#x27;,
+  serviceVersion: window.__APP_VERSION__,
+  serverUrl: &#x27;https://apm.example.com&#x27;,
+  environment: &#x27;production&#x27;,
+  distributedTracingOrigins: [&#x27;https://api.example.com&#x27;],  // adds traceparent to API calls
+  transactionSampleRate: 0.2,                              // 20% of page loads, all errors
+  breakdownMetrics: true,
+});
+
+// Tag sessions without collecting personal data.
+apm.addLabels({ app_region: &#x27;us-east&#x27;, release_channel: &#x27;stable&#x27; });
+
+export default apm;
+</code></pre></div></div></div>
+<div class="sample" id="s-dynatrace" data-title="Dynatrace SLO" role="tabpanel">
+<dl class="meta"><dt>Problem</dt><dd>Static error alerts page on noisy minutes and miss slow, steady degradation.</dd><dt>Design</dt><dd>An availability SLO on the checkout service (server-error-free requests, 30-day window, 99.5% target, 99.8% warning), with notes on OneAgent rollout and Smartscape-led triage.</dd><dt>At scale</dt><dd>Burn-rate alerts on each SLO, SLOs reviewed with service owners each quarter, and the same targets mirrored in Kibana for teams that live there.</dd><dt>Run it</dt><dd>Reference sample: needs a Kibana/Fleet endpoint or a Dynatrace tenant, so it is not part of docker compose up.</dd></dl>
+<div><div class="file-switch"><button aria-pressed="true">slo-checkout-availability.json</button><button aria-pressed="false">README.md</button></div><div class="codebox"><div class="bar2"><span>dynatrace/slo-checkout-availability.json</span><button class="copy">Copy</button></div><pre><code class="language-json">{
+  &quot;name&quot;: &quot;checkout-service availability&quot;,
+  &quot;customDescription&quot;: &quot;Share of server-side requests without a server error, 30-day rolling window.&quot;,
+  &quot;metricName&quot;: &quot;slo_checkout_availability&quot;,
+  &quot;metricExpression&quot;: &quot;(100)*(builtin:service.errors.server.successCount:splitBy())/(builtin:service.requestCount.server:splitBy())&quot;,
+  &quot;evaluationType&quot;: &quot;AGGREGATE&quot;,
+  &quot;filter&quot;: &quot;type(\&quot;SERVICE\&quot;),entityName.equals(\&quot;checkout-service\&quot;)&quot;,
+  &quot;target&quot;: 99.5,
+  &quot;warning&quot;: 99.8,
+  &quot;timeframe&quot;: &quot;-30d&quot;,
+  &quot;enabled&quot;: true
+}
+</code></pre></div><div class="codebox" hidden><div class="bar2"><span>dynatrace/README.md</span><button class="copy">Copy</button></div><pre><code class="language-markdown"># Dynatrace notes
+
+## SLO
+`slo-checkout-availability.json` is a payload for the classic SLO endpoint
+(`POST /api/v2/slo`, token scope `slo.write`). Newer Dynatrace platform tenants
+manage SLOs through the Service-Level Objectives app and its own API, so check
+which one your tenant uses before applying it.
+
+```bash
+curl -X POST &quot;$DT_URL/api/v2/slo&quot; \
+  -H &quot;Authorization: Api-Token $DT_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data @slo-checkout-availability.json
+```
+
+Burn-rate alerting on top of the SLO is preferred to a static error-count alert:
+it pages when the error budget is being spent fast, not when one minute is noisy.
+
+## OneAgent rollout approach
+1. Start with one non-production host group and one service per tier.
+2. Confirm process groups and services are detected and named correctly
+   (fix naming rules before wider rollout, not after).
+3. Roll out by host group, checking Smartscape after each step for missing
+   dependencies or duplicate services.
+4. On Kubernetes/OpenShift, deploy through the Dynatrace Operator rather than
+   baking the agent into images.
+
+## Triage pattern with Smartscape
+When an alert fires on a slow service: open the service in Smartscape, walk
+downstream to the first dependency whose response time moved at the same
+moment, then confirm in the trace (PurePath) and in Elasticsearch logs using
+the same time window and trace ID.
+</code></pre></div></div></div></div>
+    <p class="repo-note">The companion repo starts Elasticsearch, Kibana, Logstash, APM Server, an OpenTelemetry Collector and a test service with one <code>docker compose up</code>.</p>
+  </div>
+</section>
+
+<section class="s" id="cases" aria-labelledby="cases-h">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="cases-h">Three engagements, in detail</h2>
+      <p>What the platform looked like, what was done, and one decision that shaped it. Outcomes are as stated on the resume, with no added figures.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="co"><span class="sw" style="background:var(--aws)"></span>T-Mobile, telecom, 2025 to present</div>
+        <h3>Telemetry platform for telecom applications</h3>
+        <div class="pipe"><span>Services on AWS and OpenShift</span><i>›</i><span>OTel SDK and Collector</span><i>›</i><span>Logstash</span><i>›</i><span>Elasticsearch</span><i>›</i><span>Kibana and Watcher</span><i>+</i><span>Dynatrace OneAgent</span></div>
+        <dl>
+          <dt>Situation</dt><dd>High-volume telemetry from telecom apps on AWS and OpenShift, with production incidents needing fast triage.</dd>
+          <dt>What was done</dt><dd>Updated Logstash pipelines for inconsistent JSON fields, exported traces through OpenTelemetry, kept Smartscape views current, tuned Watcher rules, reworked slow DSL and KQL searches, deployed with Helm, Terraform and Jenkins.</dd>
+          <dt>Outcome</dt><dd>Support teams matched traces to logs to isolate slow operations, and repeated alerts were reviewed and retuned.</dd>
+        </dl>
+        <div class="why"><b>Decision</b>Retune alerts that kept repeating instead of adding more, so every page is one worth answering.</div>
+      </article>
+      <article class="case">
+        <div class="co"><span class="sw" style="background:var(--aws)"></span>Cape Air, aviation, 2023 to 2024</div>
+        <h3>APM, real-user monitoring and paging for airline operations</h3>
+        <div class="pipe"><span>Booking and ops apps</span><i>›</i><span>Elastic APM and RUM</span><i>›</i><span>Elasticsearch</span><i>›</i><span>Watcher</span><i>›</i><span>PagerDuty</span><i>+</i><span>Snapshots to S3</span></div>
+        <dl>
+          <dt>Situation</dt><dd>Booking and operations teams needed to see failing transactions and be paged with enough context to act.</dd>
+          <dt>What was done</dt><dd>Elastic APM agents and the RUM agent, Fleet-managed Elastic Agent, Watcher to PagerDuty through webhooks, S3 snapshot restore tests, index template and shard tuning.</dd>
+          <dt>Outcome</dt><dd>Slow calls traced and shared with developers, incident messages carried service and alert details, restore steps documented.</dd>
+        </dl>
+        <div class="why"><b>Decision</b>Put the affected service and alert details in the page itself, so on-call can start before opening Kibana.</div>
+      </article>
+      <article class="case">
+        <div class="co"><span class="sw" style="background:var(--gcp)"></span>JPMorgan Chase, banking, 2020 to 2023</div>
+        <h3>Centralised logging for banking applications</h3>
+        <div class="pipe"><span>Apps and Cloud Logging</span><i>›</i><span>Elastic Agent and REST</span><i>›</i><span>Logstash</span><i>›</i><span>Elasticsearch</span><i>›</i><span>Kibana and Synthetics</span></div>
+        <dl>
+          <dt>Situation</dt><dd>Teams investigating failed transactions and batch incidents needed complete, searchable logs.</dd>
+          <dt>What was done</dt><dd>Logstash pipelines for structured JSON, mapping and bulk-indexing changes for new fields, gap checks between source events and indexed records, Synthetics HTTP checks, Bash and Python automation.</dd>
+          <dt>Outcome</dt><dd>Indexing failures from new fields and larger volumes resolved, recurring availability failures escalated through synthetic checks.</dd>
+        </dl>
+        <div class="why"><b>Decision</b>Fix mappings when new fields appear rather than drop the fields, so investigations never miss data.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="thinking" aria-labelledby="think-h">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="think-h">How the platform gets sized and paid for</h2>
+      <p>Two working models with the assumptions in plain sight. Change any input and the answer updates.</p>
+    </div>
+    <div class="tools">
+      <div class="tool">
+        <h3>Shard and node sizing</h3>
+        <p>From daily ingest and retention to shard count and node count, with the checks that keep a cluster healthy when a node is lost.</p>
+        <div class="calc">
+          <div>
+            <div class="field"><label for="i_gb">Raw ingest, GB per day</label><input id="i_gb" type="number" min="1" value="500"></div>
+            <div class="field"><label for="i_ratio">Index size compared with raw</label><input id="i_ratio" type="number" step="0.05" min="0.3" value="1.1"></div>
+            <div class="field"><label for="i_rep">Replicas</label><input id="i_rep" type="number" min="0" max="3" value="1"></div>
+            <div class="field"><label for="i_hot">Days on hot tier</label><input id="i_hot" type="number" min="1" value="7"></div>
+            <div class="field"><label for="i_warm">Days on warm tier</label><input id="i_warm" type="number" min="0" value="23"></div>
+            <div class="field"><label for="i_shard">Target shard size, GB</label><input id="i_shard" type="number" min="10" max="65" value="45"></div>
+            <div class="field"><label for="i_hdisk">Usable disk per hot node, TB</label><input id="i_hdisk" type="number" step="0.1" value="2"></div>
+            <div class="field"><label for="i_wdisk">Usable disk per warm node, TB</label><input id="i_wdisk" type="number" step="0.5" value="8"></div>
+          </div>
+          <div>
+            <div class="out" aria-live="polite">
+              <div class="o"><div class="v" id="o_pri">–</div><div class="k">Primary shards per daily index</div></div>
+              <div class="o"><div class="v" id="o_hotTB">–</div><div class="k">Hot storage with replicas</div></div>
+              <div class="o"><div class="v" id="o_hotN">–</div><div class="k">Hot nodes</div></div>
+              <div class="o"><div class="v" id="o_warmN">–</div><div class="k">Warm nodes</div></div>
+            </div>
+            <div class="checks" id="checks"></div>
+            <p class="note">Hot nodes include one spare and are rounded so daily shards spread evenly. Warm indices are shrunk to one shard. Example inputs, not figures from any employer.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tool cost">
+        <h3>Storage cost of a year of retention</h3>
+        <p>The same data kept entirely on hot disks, compared with a hot, warm and frozen-on-S3 lifecycle. Uses the sizing inputs above.</p>
+        <div class="calc">
+          <div>
+            <div class="field"><label for="c_ret">Total retention, days</label><input id="c_ret" type="number" min="1" value="365"></div>
+            <div class="field"><label for="c_hot">Hot disk, $ per GB-month</label><input id="c_hot" type="number" step="0.005" value="0.08"></div>
+            <div class="field"><label for="c_warm">Warm disk, $ per GB-month</label><input id="c_warm" type="number" step="0.005" value="0.045"></div>
+            <div class="field"><label for="c_s3">Amazon S3, $ per GB-month</label><input id="c_s3" type="number" step="0.001" value="0.023"></div>
+          </div>
+          <div>
+            <div class="row"><span>All on hot disks</span><div class="track"><div class="fill" id="b_all" style="background:var(--aws)"></div></div><span class="val" id="v_all">–</span></div>
+            <div class="row"><span>Hot, warm, then S3</span><div class="track"><div class="fill" id="b_tier" style="background:var(--signal)"></div></div><span class="val" id="v_tier">–</span></div>
+            <div class="save" id="v_save" aria-live="polite">–</div>
+            <p class="note">Illustrative storage-only list prices; edit them to your account's rates. Compute, requests and data transfer are not included. Frozen data keeps one copy in S3.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="approach" aria-labelledby="ap-h">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="ap-h">How Rohith approaches the work</h2>
+      <p>Six positions behind the configs. Each one shows up somewhere on this page.</p>
+    </div>
+    <div class="principles">
+      <div class="pr"><h3>Every page is a promise to wake someone</h3><p>Pages are for customer impact or data loss; everything else is a ticket. Each alert is judged by how often it led to action, and the ones that never do are retuned or retired.</p></div>
+      <div class="pr"><h3>Alert on the error budget, not on every bad minute</h3><p>Burn-rate alerts catch fast and slow failures with far less noise than static thresholds, at the cost of a minute or two. The fault lab shows that trade on the same data.</p></div>
+      <div class="pr"><h3>Logs are the most expensive way to count things</h3><p>If the question is a number, such as a rate, a count or a latency, it belongs in metrics. Logs carry the detail that explains why, which keeps ingest and storage in proportion.</p></div>
+      <div class="pr"><h3>Telemetry is a contract between teams</h3><p>ECS field names and OpenTelemetry conventions are agreed once, with <code>trace.id</code>, <code>service.name</code> and <code>service.version</code> on every event. Correlation then works across teams without translation.</p></div>
+      <div class="pr"><h3>The observability platform needs observing too</h3><p>Ingest lag, dropped events, dead-letter queue size and ILM step errors are the platform's own health signals. If the pipeline silently drops data, every dashboard is wrong.</p></div>
+      <div class="pr"><h3>Cost is a design input, not a surprise</h3><p>Retention by class of data, hot to frozen tiering, tail-based trace sampling and per-service ingest quotas. Storage growth is reviewed like any other capacity signal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="plan-h">The first 90 days in this role</h2>
+      <p>A starting plan mapped to the job description, to be adjusted once the real platform is visible.</p>
+    </div>
+    <div class="plan">
+      <div class="phase"><div class="days">1–30</div><h3>Learn and measure</h3>
+        <ul><li>Baseline every cluster: health, heap, shards per node, ILM errors and snapshot success.</li><li>Inventory every alert and how often it led to action.</li><li>Map data sources, owners and retention needs, and shadow on-call.</li></ul>
+        <div class="done"><b>Done when</b><span>A written health baseline and an alert inventory.</span></div></div>
+      <div class="phase"><div class="days">31–60</div><h3>Standardise</h3>
+        <ul><li>Publish a logging standard (ECS fields, <code>trace.id</code>, <code>service.version</code>) and OpenTelemetry conventions for new services.</li><li>Role-based Kibana dashboards for on-call, service owners and leadership, from infrastructure to application.</li><li>Route PagerDuty by service with dedup keys; add synthetic checks and RUM to the top customer journeys.</li></ul>
+        <div class="done"><b>Done when</b><span>New services onboard to a standard, not a one-off.</span></div></div>
+      <div class="phase"><div class="days">61–90</div><h3>Tune and prove</h3>
+        <ul><li>SLOs with burn-rate alerts for tier-1 services, and retire thresholds that never led to action.</li><li>Tiered retention (hot, warm, frozen on S3) with a before-and-after cost report.</li><li>Capacity runway for each cluster and runbooks for the most frequent alerts.</li></ul>
+        <div class="done"><b>Done when</b><span>Fewer, better pages and an explained storage bill.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="incident" aria-labelledby="inc-h">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 id="inc-h">Runbook: unassigned shards after a node is lost</h2>
+      <p>A common on-call case, written the way it gets handled. A representative scenario with no employer data.</p>
+    </div>
+    <div class="runbook">
+      <div class="rb"><div class="n">1</div><h3>Detect</h3><p>The health check reports yellow with unassigned shards. Yellow means replicas are missing, so it opens a ticket. Red means a primary is missing, so it pages.</p></div>
+      <div class="rb"><div class="n">2</div><h3>Triage</h3><p>Which node left, which shards are affected, and why they are not being reallocated.</p>
+<div class="cmd">GET _cluster/health
+GET _cat/nodes?v
+GET _cat/shards?v&amp;s=state
+GET _cluster/allocation/explain</div></div>
+      <div class="rb"><div class="n">3</div><h3>Fix</h3><p>Node returning: let delayed allocation avoid copying terabytes. Node gone: replace it and let replicas rebuild. Disk watermark hit: free space before anything else. Retries exhausted: fix the cause, then <code>POST _cluster/reroute?retry_failed=true</code>. Primary lost with no replica: restore that index from the latest snapshot.</p></div>
+      <div class="rb"><div class="n">4</div><h3>Prevent</h3><p>Allocation awareness across availability zones, a non-paging disk warning at 75%, and snapshots proven by regular test restores.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="big">Rohith, Senior Observability Engineer (AWS ESS)</div>
+      <a href="mailto:rohith2293@gmail.com">rohith2293@gmail.com</a>
+    </div>
+    <p class="fine">Work samples are rebuilt on synthetic data and the fault lab is a simulation. Career facts are drawn from the resume.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), root=document.documentElement;
+
+/* ---------- theme ---------- */
+const themeBtn=$('themeBtn');
+function setTheme(t){root.dataset.theme=t;themeBtn.innerHTML=t==='dark'?'Switch to light mode <span aria-hidden="true">☀</span>':'Switch to dark mode <span aria-hidden="true">☾</span>';try{localStorage.setItem('rohith-theme',t)}catch(e){}if(window.__labRedraw)window.__labRedraw();}
+themeBtn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+const menuBtn=$('menuBtn'),menu=$('siteMenu');
+function setMenu(open){menu.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);if(open)menu.querySelector('a').focus();}
+menuBtn.onclick=e=>{e.stopPropagation();setMenu(!menu.classList.contains('open'))};
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==menuBtn)setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);menuBtn.focus()}});
+
+/* ---------- career trace ---------- */
+const NOW=new Date(), T0=new Date(2016,0,1), T1=new Date(NOW.getFullYear()+1,0,1);
+const pos=d=>((d-T0)/(T1-T0)*100);
+const D=(y,m)=>new Date(y,m-1,1);
+const dur=(a,b)=>{let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+1;const y=Math.floor(m/12);m%=12;return (y?y+'y ':'')+(m?m+'m':'').trim()};
+const roles=[
+ {id:'infosys',lbl:'Infosys',sub:'Search and ELK support',cloud:'gcp',a:D(2016,4),b:D(2020,3),
+  title:'Search / ELK Support Engineer, Infosys',when:'April 2016 to March 2020, IT services, GCP',
+  pts:['Monitored Elasticsearch cluster health and availability in daily ELK production support.','Checked Logstash pipelines for delayed or missing logs and helped developers adopt consistent JSON log formats.','Updated Kibana dashboards, planned index cleanup to avoid storage issues, and documented fixes.'],
+  tags:['Elasticsearch','Logstash','Kibana','GCP','Linux','Shell']},
+ {id:'jpmc',lbl:'JPMorgan Chase',sub:'Elasticsearch developer',cloud:'gcp',a:D(2020,4),b:D(2023,1),
+  title:'Elasticsearch Developer / ELK Engineer, JPMorgan Chase',when:'April 2020 to January 2023, banking, GCP',
+  pts:['Maintained centralised Elasticsearch logs for banking applications on GCP for transaction and batch investigations.','Developed Logstash pipelines for structured JSON and updated mappings, templates and bulk settings for new fields and larger volumes.','Kept Elastic Synthetics HTTP checks running and routed Watcher alerts to PagerDuty with runbook details.'],
+  tags:['Elasticsearch','Logstash','Kibana','Dynatrace','Elastic APM','Synthetics','Watcher','PagerDuty','GCP','Python']},
+ {id:'capeair',lbl:'Cape Air',sub:'ELK engineer',cloud:'aws',a:D(2023,2),b:D(2024,9),
+  title:'ELK Engineer / Elasticsearch Engineer, Cape Air',when:'February 2023 to September 2024, aviation, AWS',
+  pts:['Supported Elasticsearch clusters for airline operations logs on AWS: ingestion delays, query latency and availability.','Used Elastic APM agents and the RUM agent to trace slow calls and browser errors, and ran Fleet-managed Elastic Agent integrations.','Connected Watcher to PagerDuty through webhooks, tested snapshots in Amazon S3 and documented restore checks.'],
+  tags:['Elasticsearch','Elastic APM','RUM','Elastic Agent','Fleet','Dynatrace','PagerDuty','AWS','S3','Kubernetes','Helm']},
+ {id:'tmobile',lbl:'T-Mobile',sub:'Senior ELK / ESS engineer',cloud:'aws',a:D(2025,1),b:NOW,live:true,
+  title:'Senior ELK / ESS Engineer, T-Mobile',when:'January 2025 to present, telecom, AWS',
+  pts:['Manages Elasticsearch clusters for telecom telemetry on AWS: node health, ingest volume and search performance in production.','Configured Dynatrace OneAgent and OpenTelemetry trace export, follows traces to isolate slow operations, and keeps Smartscape dependency views current.','Tunes Watcher rules for disk, shard health and errors, maintains ILM and rollover, and deploys Elastic services with Kubernetes, Helm, Terraform and Jenkins.'],
+  tags:['Elasticsearch','Logstash','Kibana','Dynatrace','OpenTelemetry','Synthetics','Watcher','OpenShift','Kubernetes','Terraform','Helm','AWS']}
+];
+const skills=[
+ {lbl:'Elastic Stack',segs:[[D(2016,4),NOW,1]]},
+ {lbl:'Dynatrace',segs:[[D(2020,4),NOW,1]]},
+ {lbl:'AWS',segs:[[D(2023,2),D(2024,9)],[D(2025,1),NOW,1]]},
+ {lbl:'Kubernetes / OpenShift',segs:[[D(2023,2),D(2024,9)],[D(2025,1),NOW,1]]},
+ {lbl:'OpenTelemetry',segs:[[D(2023,2),D(2024,9)],[D(2025,1),NOW,1]]}
+];
+const ticks=[];for(let y=2016;y<=T1.getFullYear()-1;y+=2)ticks.push(y);
+$('ticks').innerHTML=ticks.map((y,i)=>`<span class="${i%2?'alt':''}" style="left:${pos(new Date(y,0,1))}%">${y}</span>`).join('');
+const grid=`<div class="grid">${ticks.map(y=>`<i style="left:${pos(new Date(y,0,1))}%"></i>`).join('')}</div>`;
+let delay=0;
+function seg(cls,a,b,live){const d=(delay+=.07).toFixed(2);return `<div class="seg ${cls}${live?' live':''}" style="left:${pos(a)}%;width:${Math.max(.6,pos(b)-pos(a))}%;animation-delay:${d}s"></div>`}
+let html=`<div class="span"><div class="lbl"><b>Career</b><small>root span</small></div><div class="track">${grid}${seg('root',D(2016,4),NOW,true)}</div><div class="dur">${dur(D(2016,4),NOW)}</div></div>`;
+roles.forEach((r,i)=>{html+=`<div class="span role child" role="button" tabindex="0" aria-expanded="false" aria-controls="d-${r.id}" data-i="${i}">
+  <div class="lbl"><span class="chev" aria-hidden="true">›</span>${r.lbl}<small>${r.sub}</small></div>
+  <div class="track">${grid}${seg(r.cloud,r.a,r.b,r.live)}</div><div class="dur">${dur(r.a,r.b)}</div></div>
+  <div class="detail" id="d-${r.id}"><h3>${r.title}</h3><div class="when">${r.when}</div><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="tags">${r.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`});
+skills.forEach(s=>{const total=s.segs.reduce((m,[a,b])=>m+((b-a)/2.63e9),0);const y=total/12;
+  html+=`<div class="span child"><div class="lbl">${s.lbl}</div><div class="track">${grid}${s.segs.map(([a,b,l])=>seg('sig',a,b,l)).join('')}</div><div class="dur">${y>=1?(Math.floor(y*2)/2)+'y':Math.round(total)+'m'}</div></div>`});
+$('spans').innerHTML=html;
+document.querySelectorAll('.span.role').forEach(el=>{const toggle=()=>{const open=el.getAttribute('aria-expanded')!=='true';
+  document.querySelectorAll('.span.role').forEach(o=>{o.setAttribute('aria-expanded','false');$('d-'+roles[o.dataset.i].id).classList.remove('open')});
+  if(open){el.setAttribute('aria-expanded','true');$('d-'+roles[el.dataset.i].id).classList.add('open')}};
+  el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})});
+
+/* ---------- requirements ---------- */
+const reqs=[
+ ['Elastic Stack platform administration','Multi-node Elasticsearch clusters on AWS; shard allocation, replicas and JVM checks; Elastic services deployed with Kubernetes, Helm and Terraform.',[['Health check','health'],['Sizing model','#thinking']]],
+ ['Telemetry and instrumentation standards','Structured JSON logs normalised in Logstash; OpenTelemetry SDK and Collector; Elastic APM agents; helped developers adopt consistent JSON logging.',[['Logstash','logstash'],['OpenTelemetry','otel']]],
+ ['Dashboards and visual intelligence','Kibana Lens, TSVB, Maps and Graph dashboards; Dynatrace Smartscape dependency views; Prometheus and Grafana correlation.',[['Fault lab','#lab']]],
+ ['Alerting and incident response','Watcher rules for disk, shard health and errors, retuned after repeated alerts; PagerDuty through webhooks; on-call handoffs in Jira and Confluence.',[['Fault lab','#lab'],['Watcher','watcher']]],
+ ['Synthetic and real-user monitoring','Synthetic checks for customer login and service status; Elastic Synthetics HTTP checks; Elastic RUM agent for browser timing and errors.',[['Synthetics and RUM','synthetics']]],
+ ['Cross-functional collaboration','Worked with developers on missing spans, platform engineers on OpenShift deployments and airline operations teams on incidents; onboarded Beats and REST API sources.',[['Case studies','#cases']]],
+ ['Performance and cost optimisation','ILM and rollover for different retention needs; templates and shard settings tuned after reviewing storage growth; slow DSL and KQL searches reworked.',[['ILM','ilm'],['Cost model','#thinking']]],
+ ['Kubernetes, OpenShift and microservices','Elastic workloads on OpenShift (pod restarts, limits, failed deployments); Kubernetes and Helm on AWS.',[['Elastic Agent on K8s','otel']]],
+ ['Scripting in Python, Shell or Groovy','Python, Bash and Shell for health checks, diagnostics, index cleanup and scheduled jobs.',[['Python script','health']]],
+ ['Five or more years in SRE, DevOps or ELK','Ten years in ELK and ESS engineering, DevOps and production support.',[['Career trace','#top']]]
+];
+$('reqs').innerHTML=reqs.map(([t,e,ls])=>`<div class="req"><span class="ok" aria-label="Passing">✓</span><div class="t">${t}</div><div class="e">${e}</div><div class="l">${ls.map(([n,h])=>h.startsWith('#')?`<a href="${h==='#top'?'#':h}">${n}</a>`:`<a href="#samples" data-open="${h}">${n}</a>`).join('<br>')}</div></div>`).join('');
+
+/* ---------- calculators ---------- */
+const num=id=>parseFloat($(id).value)||0;
+const fmtTB=gb=>gb>=1000?(gb/1000).toFixed(1)+' TB':Math.round(gb)+' GB';
+const fmt$=v=>'$'+Math.round(v).toLocaleString('en-US');
+function calc(){
+  const gb=num('i_gb'),ratio=num('i_ratio'),rep=num('i_rep'),hot=num('i_hot'),warm=num('i_warm'),shard=Math.max(1,num('i_shard')),hd=num('i_hdisk'),wd=num('i_wdisk');
+  const daily=gb*ratio,copies=1+rep,pri=Math.max(1,Math.round(daily/shard));
+  const hotGB=daily*copies*hot,warmGB=daily*copies*warm;
+  const base=Math.max(copies,Math.ceil(hotGB/1000/Math.max(hd,.1))+1);
+  let hotN=base;for(let n=base;n<=base+3;n++){if((pri*copies)%n===0){hotN=n;break}}
+  const warmN=warm>0?Math.max(copies,Math.ceil(warmGB/1000/Math.max(wd,.1))):0;
+  $('o_pri').textContent=pri;$('o_hotTB').textContent=fmtTB(hotGB);$('o_hotN').textContent=hotN;$('o_warmN').textContent=warmN;
+  const after=hotGB/1000/Math.max(1,hotN-1),size=daily/pri,spn=Math.ceil(pri*copies*hot/hotN);
+  const ck=[[size>=10&&size<=50,`Shard size about ${size.toFixed(0)} GB, inside the 10 to 50 GB range`,`Shard size about ${size.toFixed(0)} GB, outside the 10 to 50 GB range`],
+   [after<=hd,`With one hot node lost, ${after.toFixed(2)} TB per node fits in ${hd} TB usable`,`With one hot node lost, ${after.toFixed(2)} TB per node exceeds ${hd} TB usable`],
+   [spn<=600,`About ${spn} hot shards per node, well within heap guidance`,`About ${spn} hot shards per node, above heap guidance`]];
+  $('checks').innerHTML=ck.map(([ok,y,n])=>`<div>${ok?'<span class="ok" aria-label="Pass">✓</span>':'<span class="f" aria-label="Fail">!</span>'}<span>${ok?y:n}</span></div>`).join('');
+  const ret=num('c_ret'),ph=num('c_hot'),pw=num('c_warm'),ps=num('c_s3');
+  const all=daily*copies*ret*ph,h=Math.min(hot,ret),w=Math.min(warm,Math.max(0,ret-h)),f=Math.max(0,ret-h-w);
+  const tier=daily*copies*h*ph+daily*copies*w*pw+daily*f*ps,mx=Math.max(all,tier,1);
+  $('b_all').style.width=(all/mx*100)+'%';$('b_tier').style.width=(tier/mx*100)+'%';
+  $('v_all').textContent=fmt$(all)+' / mo';$('v_tier').textContent=fmt$(tier)+' / mo';
+  $('v_save').textContent=all>0?`${fmt$(all-tier)} a month less, ${Math.round((1-tier/all)*100)}% saved`:'–';
+}
+document.querySelectorAll('#thinking input').forEach(i=>i.addEventListener('input',calc));calc();
+
+/* ---------- samples ---------- */
+const tabsEl=$('sampleTabs'),panels=[...document.querySelectorAll('.sample')];
+panels.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=p.dataset.title;b.onclick=()=>openSample(i);tabsEl.appendChild(b)});
+function openSample(i){[...tabsEl.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});panels.forEach((p,j)=>p.classList.toggle('active',j===i))}
+openSample(0);
+tabsEl.addEventListener('keydown',e=>{const bs=[...tabsEl.children],i=bs.indexOf(document.activeElement);if(i<0)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;openSample(n);bs[n].focus()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(!a)return;const i=panels.findIndex(p=>p.id==='s-'+a.dataset.open);if(i>=0)openSample(i)});
+panels.forEach(p=>{const bs=[...p.querySelectorAll('.file-switch button')],boxes=[...p.querySelectorAll('.codebox')];
+  bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));boxes.forEach((x,j)=>x.hidden=j!==i)})});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const c=b.closest('.codebox').querySelector('code').innerText;
+  try{await navigator.clipboard.writeText(c);b.textContent='Copied'}catch(e){b.textContent='Select to copy'}setTimeout(()=>b.textContent='Copy',1500)});
+if(window.hljs)document.querySelectorAll('pre code').forEach(c=>hljs.highlightElement(c));
+
+(function(){const el=document.querySelector('.span.role[data-i="3"]');if(el)el.click();})();
+let saved='light';try{saved=localStorage.getItem('rohith-theme')||'light'}catch(e){}
+setTheme(saved);
+</script>
+<script>
+/* ---------- fault lab (simulated) ---------- */
+(function(){
+const SLO_BUDGET=0.5;             // % bad allowed (99.5% SLO)
+const PRE=60, RUN=40, MS=140;     // pre-roll minutes, fault minutes, ms per simulated minute
+let rnd, hist, fault, k, timer, st, mn, steps;
+
+function seeded(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function baseline(i){
+  const blip = rnd()<0.075;               // one-minute blips: the noise static rules page on
+  const err = 0.06+rnd()*0.08 + (blip?1.15+rnd()*0.7:0);
+  const slow = 0.05+rnd()*0.08 + (blip?0.2:0);
+  return {err, bad:err+slow, p95: 250+35*Math.sin(i/9)+rnd()*35 + (blip&&rnd()<.6?470:0),
+          lag: 3+rnd()*3, rate: 42+3*Math.sin(i/13)+rnd()*2.5, unassigned:0, status:'green', blip};
+}
+function applyFault(m,f,kk){
+  const r=Math.min(1,(kk+1)/4);
+  if(f==='dep'){ m.p95+=1150*r; m.bad+=8.8*r; m.err+=0.45*r; }
+  if(f==='deploy'){ m.err+=6+rnd()*0.8; m.bad=m.err+0.1; }
+  if(f==='node'){ m.unassigned=Math.max(0,Math.round(14-Math.max(0,kk-7)*1.1)); m.status=m.unassigned>0?'yellow':'green';
+                  m.lag=4+71*Math.exp(-Math.pow((kk-7)/5.5,2)); }
+  if(f==='flood'){ const g=Math.min(1,(kk+1)/3); m.rate*=1+4*g; m.lag=4+9*g+rnd()*2; }
+  return m;
+}
+const avg=(a,n,key)=>{const s=a.slice(-n);return s.reduce((x,m)=>x+m[key],0)/s.length};
+function clock(i){const t=9*60+i;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+
+function evalRules(i){
+  const m=hist[i], inFault=fault&&i>=PRE;
+  // static: each rule pages on a rising edge, re-arms after 5 quiet minutes
+  const sc=[['5xx > 1%',m.err>1],['p95 > 700 ms',m.p95>700],['cluster '+m.status,m.status!=='green'],['ingest > 2×',m.rate>84]];
+  sc.forEach(([name,on],j)=>{
+    if(on && !st.active[j] && i-st.last[j]>=5){ st.active[j]=true; st.last[j]=i;
+      const real=inFault && !m.blip; st.pages++; if(!real)st.noise++;
+      if(real&&st.ttd==null)st.ttd=i-PRE+1;
+      st.ev.push({i,kind:'page',name,real}); }
+    if(!on){ if(st.active[j]) st.last[j]=i; st.active[j]=false; }
+  });
+  // designed: burn rate + platform rules, deduplicated per incident
+  const b5=avg(hist.slice(0,i+1),5,'bad')/SLO_BUDGET, b30=avg(hist.slice(0,i+1),30,'bad')/SLO_BUDGET;
+  const rules=[
+    ['SLO burn '+b5.toFixed(0)+'× / '+b30.toFixed(1)+'×','page', b5>=10&&b30>=2],
+    ['ingest lag > 120 s','page', m.lag>120],
+    ['cluster red','page', m.status==='red'],
+    ['cluster yellow 10 min','ticket', hist.slice(Math.max(0,i-9),i+1).length===10 && hist.slice(i-9,i+1).every(x=>x.status!=='green')],
+    ['ingest 2× for 10 min','ticket', i>=9 && hist.slice(i-9,i+1).every(x=>x.rate>84)]
+  ];
+  rules.forEach(([name,kind,on],j)=>{
+    if(on && !mn.fired[j]){ mn.fired[j]=true; const real=inFault; if(kind==='page')mn.pages++; else mn.tickets++;
+      if(real&&mn.ttd==null)mn.ttd=i-PRE+1; mn.ev.push({i,kind,name:name.replace(/SLO burn .*/,'SLO burn rate'),real}); }
+  });
+}
+
+/* ---- drawing ---- */
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function spark(id,key,opt){
+  const c=document.getElementById(id); if(!c)return;
+  const dpr=window.devicePixelRatio||1, w=c.clientWidth, h=c.clientHeight;
+  if(c.width!==w*dpr){c.width=w*dpr;c.height=h*dpr}
+  const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+  const data=hist.slice(-60), n=60, padL=0, padR=0, top=14, bot=16, ph=h-top-bot;
+  const max=Math.max(opt.min, ...data.map(d=>d[key]))*1.12;
+  const x=j=>padL+(w-padL-padR)*j/(n-1), y=v=>top+ph-(v/max)*ph;
+  const off=n-data.length;
+  // fault window shading
+  const startIdx=hist.length-data.length;
+  if(fault){ const fj=PRE-startIdx+off; if(fj<n){ g.fillStyle=cv('--crit'); g.globalAlpha=.07; g.fillRect(x(Math.max(0,fj)),top,w-x(Math.max(0,fj)),ph); g.globalAlpha=1;
+    g.strokeStyle=cv('--crit'); g.setLineDash([2,3]); g.beginPath(); g.moveTo(x(Math.max(0,fj)),top); g.lineTo(x(Math.max(0,fj)),top+ph); g.stroke(); g.setLineDash([]);} }
+  // baseline
+  g.strokeStyle=cv('--line'); g.lineWidth=1; g.beginPath(); g.moveTo(0,top+ph+.5); g.lineTo(w,top+ph+.5); g.stroke();
+  // threshold
+  if(opt.th!=null && opt.th<max){ g.strokeStyle=cv('--ink-3'); g.setLineDash([4,4]); g.beginPath(); g.moveTo(0,y(opt.th)); g.lineTo(w,y(opt.th)); g.stroke(); g.setLineDash([]);
+    g.fillStyle=cv('--ink-3'); g.font='11px "IBM Plex Sans",sans-serif'; g.textAlign='right'; g.fillText(opt.thLabel,w-2,y(opt.th)-4); }
+  // line
+  g.strokeStyle=cv('--signal'); g.lineWidth=2; g.lineJoin='round'; g.beginPath();
+  data.forEach((d,j)=>{const xx=x(j+off),yy=y(d[key]); j?g.lineTo(xx,yy):g.moveTo(xx,yy)}); g.stroke();
+  // current value
+  const last=data[data.length-1]; g.fillStyle=cv('--ink'); g.font='600 12px "IBM Plex Sans",sans-serif'; g.textAlign='left';
+  g.fillText(opt.fmt(last[key]),2,11);
+  g.fillStyle=cv('--ink-3'); g.font='11px "IBM Plex Sans",sans-serif'; g.textAlign='left'; g.fillText(clock(startIdx),0,h-2); g.textAlign='right'; g.fillText(clock(hist.length-1),w,h-2);
+}
+function drawAll(){
+  spark('g_bad','bad',{min:2,th:1,thLabel:'1%',fmt:v=>v.toFixed(2)+'%'});
+  spark('g_lat','p95',{min:900,th:700,thLabel:'700 ms',fmt:v=>Math.round(v)+' ms'});
+  spark('g_lag','lag',{min:140,th:120,thLabel:'120 s page',fmt:v=>Math.round(v)+' s'});
+  spark('g_rate','rate',{min:100,th:84,thLabel:'2× normal',fmt:v=>v.toFixed(0)+'k/s'});
+}
+function renderEvents(el,list){
+  el.innerHTML=list.slice().reverse().map(e=>`<li class="${e.kind}"><span class="tm">${clock(e.i)}</span><span class="kind">${e.kind==='page'?'Page':'Ticket'}</span><span>${e.name}<span class="tag ${e.real?'real':''}">${e.real?'the failure':'noise'}</span></span></li>`).join('');
+}
+function renderScores(){
+  const $=id=>document.getElementById(id);
+  $('st_pages').textContent=st.pages; $('st_noise').textContent=st.noise; $('st_ttd').textContent=fault?(st.ttd!=null?st.ttd+' min':(k>=RUN?'missed':'…')):'–';
+  $('mn_pages').textContent=mn.pages; $('mn_tickets').textContent=mn.tickets;
+  $('mn_ttd').textContent=fault?(mn.ttd!=null?mn.ttd+' min':(k>=RUN?(fault==='node'?'no page needed':'…'):'…')):'–';
+  const pl=(id,n,one,many)=>{$(id).nextElementSibling.textContent=n===1?one:many};
+  pl('st_pages',st.pages,'page','pages');pl('mn_pages',mn.pages,'page','pages');pl('mn_tickets',mn.tickets,'ticket','tickets');
+  renderEvents($('st_events'),st.ev); renderEvents($('mn_events'),mn.ev);
+  $('simClock').textContent=clock(hist.length-1);
+}
+
+/* ---- triage content per failure ---- */
+const T={
+ dep:{status:'Payments is slowing down. Checkout still returns 200s, so an error-only alert would stay quiet.',
+  s:[[2,'Bad requests climb past 5% while 5xx barely moves: requests are slow, not failing. p95 crosses 1.3 s.'],
+     [4,'One /checkout trace: the payments call takes most of the request. Checkout itself is fine.',[['GET /checkout',0,100,0],['price-cart',2,4,0],['payments.charge',7,90,1],['write-order',97,3,0]],'1,310 ms'],
+     [6,'Logs with the same trace.id show the payment gateway timing out and being retried.',`10:06:12 WARN  checkout-service\n  trace.id=4bf92f3577b34da6\n  payment gateway timeout after 1000ms, retry 1/2\n10:06:13 WARN  checkout-service\n  trace.id=4bf92f3577b34da6\n  payment gateway timeout after 1000ms, retry 2/2`],
+     [9,'Page the checkout on-call through the burn-rate alert and open a case with the payments provider. Cap retries now: two retries on a slow dependency triple its load and slow it further.']]},
+ deploy:{status:'Version 1.4.3 of checkout is rolling out with a bug.',
+  s:[[1,'5xx jumps to about 6% in the same minute service.version changes from 1.4.2 to 1.4.3. Latency is unchanged.'],
+     [3,'Failing traces end inside checkout itself, in price-cart. Payments and inventory are healthy.',[['GET /checkout',0,30,1],['price-cart',3,25,1]],'84 ms, 500'],
+     [5,'The logs for those traces show one new error that did not exist before the deploy.',`10:03:41 ERROR checkout-service 1.4.3\n  trace.id=0af7651916cd43dd\n  KeyError: 'currency' in cart payload`],
+     [7,'Roll back to 1.4.2 first, investigate second. Burn-rate paged a few minutes after the static rule did, but static also paged for every blip in the hour before. Deploy markers on every dashboard make this a one-glance diagnosis.']]},
+ node:{status:'hot-2 was retired by AWS. Replica shards on it are now unassigned.',
+  s:[[1,'Cluster turns yellow with 14 unassigned replica shards. Ingest lag rises toward a minute. Customer requests are unaffected.'],
+     [3,'_cat/nodes shows hot-2 missing. Allocation explain: NODE_LEFT, waiting on delayed allocation before copying data.',null,null],
+     [5,'Every primary is still assigned, so no data is lost and search still works. Lag peaks well under the 120 s page threshold and recovers as replicas rebuild.',`GET _cluster/health\n{ "status": "yellow", "number_of_nodes": 5, "unassigned_shards": 14 }\n\nGET _cluster/allocation/explain\n{ "unassigned_info": { "reason": "NODE_LEFT" },\n  "allocate_explanation": "allocation temporarily delayed" }`],
+     [11,'A ticket, not a page: nobody needs waking for a degraded but healthy cluster. Replace the node in working hours. It would page if the cluster went red or lag passed 120 s.']]},
+ flood:{status:'A release left DEBUG logging on in checkout.',
+  s:[[1,'Ingest rate jumps about 5×. Logstash and the persistent queue absorb it, so lag stays low. Customers see nothing.'],
+     [3,'Splitting ingest by service.name and log.level: checkout DEBUG lines are about 80% of all events.',null,null],
+     [5,'At this rate the hot tier fills in hours instead of weeks, and the extra volume is paid for in storage and indexing.',`if [service][name] == "checkout-service" and [log][level] == "debug" {\n  drop { }   # temporary, until the team ships the fix\n}`],
+     [10,'A ticket to the owning team plus a temporary drop rule in Logstash. Longer term, a per-service ingest quota alert, so the next one is caught by its owner, not the platform team.']]}
+};
+function renderTriage(){
+  const t=T[fault], box=document.getElementById('triage'); box.hidden=false;
+  t.s.forEach((s,j)=>{const li=document.getElementById('t'+(j+1)); const on=k>=s[0];
+    li.classList.toggle('on',on); if(!on||li.dataset.f===fault)return; li.dataset.f=fault;
+    li.querySelector('p').textContent=s[1];
+    const mt=li.querySelector('.mini-trace'); if(mt){ mt.innerHTML=s[2]?s[2].map(([n,a,w,bad])=>`<div class="r"><span>${n}</span><div class="b"><i class="${bad?'bad':''}" style="left:${a}%;width:${w}%"></i></div><span>${n===s[2][0][0]?s[3]:''}</span></div>`).join(''):''; }
+    const lg=li.querySelector('.logs'); if(lg){ lg.textContent=s[2]||''; }
+  });
+}
+
+/* ---- control ---- */
+function reset(){
+  clearInterval(timer); rnd=seeded(7); fault=null; k=0;
+  st={pages:0,noise:0,ttd:null,ev:[],active:[0,0,0,0],last:[-99,-99,-99,-99]};
+  mn={pages:0,tickets:0,ttd:null,ev:[],fired:[]};
+  hist=[]; for(let i=0;i<PRE;i++){hist.push(baseline(i)); evalRules(i);}
+  // pre-roll burn-rate rules must re-arm before the failure
+  mn.fired=[];
+  document.querySelectorAll('.faults button').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});
+  document.getElementById('triage').hidden=true;
+  document.querySelectorAll('.tsteps li').forEach(li=>{li.classList.remove('on');delete li.dataset.f});
+  document.getElementById('simStatus').innerHTML=`The last hour was normal traffic with a few one-minute blips. Static rules already paged <b>${st.pages} times</b> for them; burn-rate rules paged <b>${mn.pages}</b>. Choose a failure to inject it at 10:00.`;
+  renderScores(); drawAll();
+}
+function step(){
+  const i=hist.length; const m=applyFault(baseline(i),fault,k); hist.push(m); evalRules(i); k++;
+  renderScores(); drawAll(); renderTriage();
+  if(k>=RUN){ clearInterval(timer); document.querySelectorAll('.faults button').forEach(b=>b.disabled=b.getAttribute('aria-pressed')!=='true');
+    const s=document.getElementById('simStatus');
+    s.innerHTML=`<b>${T[fault].status}</b> Over the run, static rules paged ${st.pages} times, ${st.noise} of them for noise. Burn-rate and platform rules raised ${mn.pages} page${mn.pages===1?'':'s'} and ${mn.tickets} ticket${mn.tickets===1?'':'s'}. Reset to try another failure.`; }
+}
+function start(f){
+  if(fault)return; fault=f; k=0;
+  document.querySelectorAll('.faults button').forEach(b=>{const on=b.dataset.fault===f;b.setAttribute('aria-pressed',on);b.disabled=!on});
+  document.getElementById('simStatus').innerHTML=`<b>${T[f].status}</b> Watching the signals…`;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ while(k<RUN) step(); }
+  else timer=setInterval(step,MS);
+}
+document.querySelectorAll('.faults button').forEach(b=>b.addEventListener('click',()=>start(b.dataset.fault)));
+document.getElementById('simReset').addEventListener('click',reset);
+window.addEventListener('resize',()=>drawAll());
+window.__labRedraw=drawAll;
+window.__lab={start,reset,state:()=>({st,mn,k,fault})};
+reset();
+})();
+</script>
+</body>
+</html>
